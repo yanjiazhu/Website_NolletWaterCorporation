@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nollet Water Corporation – Water Treatment Solutions</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #222;
+      background: #fff;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+    /* ── COLORS ── */
+    :root {
+      --blue:       #0055a4;
+      --blue-dark:  #003f7d;
+      --blue-light: #e8f2fb;
+      --blue-mid:   #2979c8;
+      --text:       #222222;
+      --text-soft:  #555555;
+      --border:     #d8e4ef;
+      --bg-soft:    #f4f7fb;
+      --white:      #ffffff;
+    }
+
+    /* ══════════════════════════════════════════
+       TOP BAR
+    ══════════════════════════════════════════ */
+    .topbar {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 24px;
+    }
+    .topbar a { color: rgba(255,255,255,.75); }
+    .topbar a:hover { color: #fff; }
+    .topbar-sep { opacity: .3; }
+
+    /* ══════════════════════════════════════════
+       HEADER / NAV
+    ══════════════════════════════════════════ */
+    header {
+      background: #fff;
+      border-bottom: 2px solid var(--blue);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .logo-svg text { font-family: 'Arial Black', Impact, sans-serif; }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0;
+    }
+    nav ul li { position: relative; }
+    nav ul li a {
+      display: block;
+      padding: 0 18px;
+      height: 70px;
+      line-height: 70px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: .01em;
+      white-space: nowrap;
+      border-bottom: 3px solid transparent;
+      transition: color .2s, border-color .2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+    .nav-cta-btn {
+      background: var(--blue);
+      color: #fff !important;
+      padding: 0 22px !important;
+      border-bottom: 3px solid transparent !important;
+      border-radius: 0;
+    }
+    .nav-cta-btn:hover { background: var(--blue-dark) !important; color: #fff !important; }
+
+    /* Dropdown */
+    .has-dropdown:hover .dropdown { display: block; }
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      min-width: 220px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      z-index: 100;
+    }
+    .dropdown li a {
+      height: auto;
+      line-height: 1.4;
+      padding: 12px 18px;
+      font-weight: 400;
+      font-size: 13.5px;
+      border-bottom: 1px solid #f0f0f0;
+      color: var(--text);
+    }
+    .dropdown li:last-child a { border-bottom: none; }
+    .dropdown li a:hover { background: var(--blue-light); color: var(--blue); border-bottom-color: #f0f0f0; }
+
+    .hamburger { display: none; cursor: pointer; padding: 8px; flex-direction: column; gap: 5px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; }
+
+    /* ══════════════════════════════════════════
+       HERO — photo-style banner
+    ══════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+      background: var(--blue-dark);
+    }
+    /* Photo-like background using CSS pattern + gradient */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('./plant.jpg');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(0,55,120,.93) 0%, rgba(0,70,148,.82) 45%, rgba(0,85,164,.45) 75%, rgba(0,85,164,.1) 100%);
+    }
+    /* Decorative industrial pipe shapes in background */
+    .hero-shapes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-shapes::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      border: 60px solid rgba(255,255,255,.04);
+    }
+    .hero-shapes::after {
+      content: '';
+      position: absolute;
+      right: 80px;
+      top: 80px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      border: 40px solid rgba(255,255,255,.04);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      max-width: 620px;
+      padding: 60px 0;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: rgba(255,255,255,.4);
+    }
+    .hero-content h1 {
+      font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .hero-content p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 36px;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all .2s;
+      letter-spacing: .01em;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--blue);
+      border-color: #fff;
+    }
+    .btn-white:hover { background: var(--blue-light); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.6);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-blue:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .btn-outline-blue {
+      background: transparent;
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+    .btn-outline-blue:hover { background: var(--blue); color: #fff; }
+
+    /* ══════════════════════════════════════════
+       QUICK-LINKS BAR (below hero)
+    ══════════════════════════════════════════ */
+    .quick-links {
+      background: var(--blue);
+      border-bottom: 3px solid var(--blue-dark);
+    }
+    .quick-links-inner {
+      display: flex;
+    }
+    .quick-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 24px;
+      color: rgba(255,255,255,.85);
+      font-size: 13.5px;
+      font-weight: 600;
+      border-right: 1px solid rgba(255,255,255,.15);
+      transition: background .2s;
+    }
+    .quick-link:last-child { border-right: none; }
+    .quick-link:hover { background: var(--blue-dark); color: #fff; }
+    .quick-link-icon { font-size: 1.3rem; }
+    .quick-link-arrow { margin-left: auto; opacity: .5; font-size: .8rem; }
+
+    /* ══════════════════════════════════════════
+       SECTION GENERIC
+    ══════════════════════════════════════════ */
+    .section { padding: 72px 0; }
+    .section-soft { background: var(--bg-soft); }
+    .section-blue { background: var(--blue); }
+    .section-header { margin-bottom: 48px; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::before { content: ''; width: 20px; height: 2px; background: var(--blue); }
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      font-size: 0.97rem;
+      color: var(--text-soft);
+      max-width: 580px;
+      line-height: 1.7;
+    }
+    hr.section-rule { border: none; border-top: 2px solid var(--blue); width: 40px; margin: 16px 0 0; }
+
+    /* ══════════════════════════════════════════
+       FEATURED PRODUCT BLOCK
+    ══════════════════════════════════════════ */
+    .featured-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .featured-visual-panel {
+      background: #eaf1f8;
+      min-height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+    }
+    .featured-visual-panel::after { display: none; }
+    .featured-visual-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    /* Container illustration */
+    .plant-illus { position: relative; width: 260px; z-index: 1; }
+    .plant-box {
+      width: 260px; height: 150px;
+      border: 2px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+      position: relative;
+    }
+    .plant-box::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px; right: 10px; bottom: 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 2px;
+    }
+    .p-pipe { position: absolute; background: rgba(255,255,255,.4); border-radius: 1px; }
+    .p-ph { height: 5px; width: 55px; top: 35px; left: 20px; }
+    .p-pv { width: 5px; height: 35px; top: 40px; left: 69px; }
+    .p-ph2 { height: 5px; width: 70px; top: 35px; left: 70px; }
+    .p-circle {
+      position: absolute; width: 28px; height: 28px;
+      border-radius: 50%; border: 3px solid rgba(255,255,255,.5);
+      top: 22px; right: 40px;
+      animation: spin 5s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .p-tank {
+      position: absolute; width: 38px; height: 54px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-radius: 3px; bottom: 18px; left: 28px;
+      overflow: hidden;
+    }
+    .p-water {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 55%;
+      background: rgba(255,255,255,.25);
+      animation: lvl 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes lvl { from{height:45%} to{height:65%} }
+    .plant-label {
+      text-align: center; margin-top: 16px;
+      color: rgba(255,255,255,.65);
+      font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .featured-content-panel {
+      padding: 52px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #fff;
+    }
+    .flag {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      margin-bottom: 18px;
+    }
+    .featured-content-panel h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .featured-content-panel > p {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .feat-points { list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 9px; }
+    .feat-points li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.92rem; color: var(--text-soft);
+    }
+    .feat-points li::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* ══════════════════════════════════════════
+       PRODUCTS GRID
+    ══════════════════════════════════════════ */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .product-card {
+      background: #fff;
+      padding: 36px 30px;
+      transition: box-shadow .2s;
+      cursor: pointer;
+    }
+    .product-card:hover { box-shadow: inset 0 0 0 2px var(--blue); position: relative; z-index: 1; }
+    .product-card:hover .prod-title { color: var(--blue); }
+    .prod-icon {
+      width: 52px; height: 52px;
+      border: 2px solid var(--border);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+      background: var(--bg-soft);
+    }
+    .prod-title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 8px; transition: color .2s; }
+    .prod-desc  { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+    .prod-link  {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 16px; font-size: 0.85rem; font-weight: 600;
+      color: var(--blue); transition: gap .2s;
+    }
+    .prod-link:hover { gap: 10px; }
+
+    /* ══════════════════════════════════════════
+       SERVICE 24/7 HIGHLIGHT
+    ══════════════════════════════════════════ */
+    .service-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .service-panel {
+      padding: 60px 52px;
+    }
+    .service-panel.left  { background: var(--blue); color: #fff; }
+    .service-panel.right { background: var(--blue-dark); color: #fff; }
+    .service-panel .section-label { color: rgba(255,255,255,.6); }
+    .service-panel .section-label::before { background: rgba(255,255,255,.4); }
+    .service-panel .section-title { color: #fff; font-size: 1.5rem; }
+    .service-panel .section-sub   { color: rgba(255,255,255,.75); max-width: 100%; }
+    .service-list { list-style: none; margin: 28px 0; display: flex; flex-direction: column; gap: 14px; }
+    .service-list li {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 0.92rem; color: rgba(255,255,255,.85); line-height: 1.5;
+    }
+    .svc-icon { font-size: 1.15rem; flex-shrink: 0; margin-top: 1px; }
+    .avail-circle {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 136px; height: 136px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.35);
+      margin: 28px 0;
+      padding: 12px;
+      text-align: center;
+    }
+    .avail-num   { font-size: 1.85rem; font-weight: 900; color: #fff; line-height: 1; }
+    .avail-sub   { font-size: 0.6rem; color: rgba(255,255,255,.75); letter-spacing: .13em; text-transform: uppercase; margin-top: 6px; line-height: 1.35; }
+
+    /* ══════════════════════════════════════════
+       PROCESS STEPS
+    ══════════════════════════════════════════ */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+      background: var(--border);
+    }
+    .process-step {
+      background: #fff;
+      padding: 36px 28px;
+      position: relative;
+    }
+    .step-number {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--blue-light);
+      line-height: 1;
+      margin-bottom: 16px;
+      font-family: 'Arial Black', sans-serif;
+    }
+    .process-step h4 { font-size: 0.97rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .process-step p  { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+    .step-connector {
+      position: absolute;
+      top: 36px; right: -16px;
+      width: 32px; height: 32px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: .75rem;
+      z-index: 1;
+    }
+    .process-step:last-child .step-connector { display: none; }
+
+    /* ══════════════════════════════════════════
+       WHY NOLLET — stats row
+    ══════════════════════════════════════════ */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-item {
+      padding: 40px 32px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num   { font-size: 2.4rem; font-weight: 900; color: var(--blue); font-family: 'Arial Black', sans-serif; line-height: 1; }
+    .stat-unit  { font-size: 1rem; font-weight: 700; color: var(--blue); }
+    .stat-label { font-size: 0.82rem; color: var(--text-soft); margin-top: 6px; line-height: 1.4; }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    .why-item {
+      background: #fff;
+      padding: 36px 32px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: background .2s;
+    }
+    .why-item:hover { background: var(--bg-soft); }
+    .why-num {
+      font-size: 2rem; font-weight: 900;
+      color: var(--blue-light);
+      font-family: 'Arial Black', sans-serif;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .why-item h4 { font-size: 0.97rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .why-item p  { font-size: 0.87rem; color: var(--text-soft); line-height: 1.65; }
+
+    /* ══════════════════════════════════════════
+       INDUSTRIES
+    ══════════════════════════════════════════ */
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .industry-item {
+      background: #fff;
+      padding: 32px 24px;
+      text-align: center;
+      transition: background .2s;
+      cursor: pointer;
+    }
+    .industry-item:hover { background: var(--blue); }
+    .industry-item:hover .ind-name  { color: #fff; }
+    .industry-item:hover .ind-icon  { filter: grayscale(0); }
+    .ind-icon { font-size: 2rem; margin-bottom: 14px; }
+    .ind-name { font-size: 0.87rem; font-weight: 600; color: var(--text); transition: color .2s; }
+
+    /* ══════════════════════════════════════════
+       NEWS / CARD STRIP
+    ══════════════════════════════════════════ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .news-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      transition: box-shadow .2s, border-color .2s;
+    }
+    .news-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.08); border-color: var(--blue); }
+    .news-card-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      color: rgba(255,255,255,.5);
+    }
+    .news-card-body { padding: 24px; }
+    .news-meta { font-size: 11px; color: var(--text-soft); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+    .news-card h4 { font-size: 0.97rem; font-weight: 700; color: var(--text); line-height: 1.4; margin-bottom: 10px; }
+    .news-card p  { font-size: 0.87rem; color: var(--text-soft); line-height: 1.6; }
+    .news-link    { display: inline-flex; align-items: center; gap: 5px; margin-top: 14px; font-size: 0.85rem; font-weight: 600; color: var(--blue); }
+
+    /* ══════════════════════════════════════════
+       CONTACT
+    ══════════════════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-info-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
+    .contact-info-list li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .contact-info-list li:first-child { border-top: 1px solid var(--border); }
+    .ci-icon { color: var(--blue); font-size: 1.1rem; margin-top: 2px; flex-shrink: 0; }
+    .contact-info-list strong { display: block; color: var(--text); font-size: 0.85rem; margin-bottom: 2px; }
+    .emergency-callout {
+      background: var(--blue);
+      color: #fff;
+      padding: 24px;
+      margin-top: 28px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .ec-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .emergency-callout h4 { font-weight: 700; margin-bottom: 4px; font-size: 1rem; }
+    .emergency-callout p  { font-size: 0.87rem; opacity: .85; line-height: 1.5; }
+
+    /* Contact Form */
+    .contact-form { background: var(--bg-soft); border: 1px solid var(--border); padding: 36px; }
+    .contact-form h3 { font-size: 1.1rem; font-weight: 700; color: var(--text); margin-bottom: 24px; border-bottom: 2px solid var(--blue); padding-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--text); letter-spacing: .03em; text-transform: uppercase; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      border-radius: 0;
+      transition: border-color .2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--blue); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { padding: 12px 32px; font-size: 14px; border-radius: 0; }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer {
+      background: var(--blue-dark);
+      color: rgba(255,255,255,.7);
+    }
+    .footer-main {
+      padding: 56px 0 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand-desc {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.75;
+      margin-top: 18px;
+    }
+    .footer-col h6 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a { font-size: 0.87rem; color: rgba(255,255,255,.55); transition: color .2s; }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-bottom {
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,.4);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .footer-bottom a { color: rgba(255,255,255,.45); }
+    .footer-bottom a:hover { color: rgba(255,255,255,.8); }
+
+    /* Floating emergency button */
+    .float-btn {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 800;
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.25);
+      cursor: pointer;
+      border-left: 4px solid var(--blue-dark);
+      transition: background .2s;
+    }
+    .float-btn:hover { background: var(--blue-dark); }
+    .float-dot { width: 7px; height: 7px; background: #7CFC00; border-radius: 50%; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .footer-main { grid-template-columns: 1fr 1fr; }
+      .industries-grid { grid-template-columns: repeat(4,1fr); }
+    }
+    @media (max-width: 900px) {
+      .featured-block { grid-template-columns: 1fr; }
+      .featured-visual-panel { min-height: 260px; }
+      .service-split { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hamburger { display: flex; }
+      .quick-links-inner { flex-wrap: wrap; }
+      .quick-link { flex: 0 0 50%; }
+      .products-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .industries-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-main { grid-template-columns: 1fr; gap: 28px; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating emergency btn -->
+<a href="#contact" class="float-btn">
+  <span class="float-dot"></span> 24/7 Support
+</a>
+
+<!-- ═══ TOP BAR ═════════════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <a href="tel:+16176785708">+1 617 678 5708</a>
+      <span class="topbar-sep">|</span>
+      <a href="mailto:info@nolletwater.com">info@nolletwater.com</a>
+      <span class="topbar-sep">|</span>
+      <a href="#contact">Request a Quote</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HEADER ══════════════════════════════════════════════════════ -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="#" aria-label="Nollet Water Corporation">
+        <svg width="220" height="46" viewBox="0 0 220 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="dh" cx="64%" cy="26%" r="72%" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#80d8ff"/>
+              <stop offset="30%"  stop-color="#29b6f6"/>
+              <stop offset="70%"  stop-color="#1565c0"/>
+              <stop offset="100%" stop-color="#0a2a6e"/>
+            </radialGradient>
+          </defs>
+          <!-- N -->
+          <text x="0" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="#1a1a1a">N</text>
+          <!-- Teardrop O -->
+          <path d="M47,4 C47,4 59,16 59,27 C59,34.5 53.4,39 47,39 C40.6,39 35,34.5 35,27 C35,16 47,4 47,4 Z" fill="url(#dh)"/>
+          <ellipse cx="52.5" cy="16" rx="4" ry="6.2" fill="white" opacity="0.36" transform="rotate(-28 52.5 16)"/>
+          <!-- LLET -->
+          <text x="62" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="#1a1a1a">LLET</text>
+          <!-- WATER CORPORATION -->
+          <line x1="0" y1="42" x2="54" y2="42" stroke="#bbb" stroke-width="1"/>
+          <text x="58" y="44" font-family="Arial, sans-serif" font-size="8.5" fill="#888" letter-spacing="2.2">WATER CORPORATION</text>
+          <line x1="168" y1="42" x2="220" y2="42" stroke="#bbb" stroke-width="1"/>
+        </svg>
+      </a>
+
+      <!-- Nav -->
+      <nav>
+        <ul>
+          <li class="has-dropdown">
+            <a href="products.html">Products ▾</a>
+            <ul class="dropdown">
+              <li><a href="products.html#mbr">MBR Systems</a></li>
+              <li><a href="products.html#mbbr">MBBR Systems</a></li>
+              <li><a href="products.html#bwro">BWRO Systems</a></li>
+              <li><a href="products.html#uf">UF Systems</a></li>
+              <li><a href="products.html#ufro">UF-RO Systems</a></li>
+              <li><a href="products.html#solids">Solids &amp; Metal Removal</a></li>
+              <li><a href="products.html#elec">Electrochemical</a></li>
+            </ul>
+          </li>
+          <li class="has-dropdown">
+            <a href="#services">Services ▾</a>
+            <ul class="dropdown">
+              <li><a href="#services">24/7 Remote Support</a></li>
+              <li><a href="#services">On-Site Maintenance</a></li>
+              <li><a href="#services">Preventive Contracts</a></li>
+              <li><a href="#services">Commissioning</a></li>
+            </ul>
+          </li>
+          <li><a href="#why">About</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#contact" class="nav-cta-btn">Contact Us</a></li>
+        </ul>
+      </nav>
+      <div class="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ HERO ════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-shapes"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Water Treatment Solutions</div>
+      <h1>Frame-Mounted Plants.<br/>Ready to Run.<br/>Anywhere.</h1>
+      <p>Nollet Water Corporation engineers and delivers fully containerised water treatment systems — factory-tested, plug-and-play, and supported around the clock.</p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-white">View Our Products</a>
+        <a href="#contact"  class="btn btn-outline-white">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ QUICK-LINKS BAR ══════════════════════════════════════════════ -->
+<div class="quick-links">
+  <div class="container" style="padding:0">
+    <div class="quick-links-inner">
+      <a href="#products" class="quick-link">
+        <span class="quick-link-icon">&#127981;</span>
+        <span>Frame-Mounted Plants</span>
+        <span class="quick-link-arrow">›</span>
+      </a>
+      <a href="#products" class="quick-link">
+        <span class="quick-link-icon">&#128307;</span>
+        <span>Membrane Systems</span>
+        <span class="quick-link-arrow">›</span>
+      </a>
+      <a href="#services" class="quick-link">
+        <span class="quick-link-icon">&#128222;</span>
+        <span>24/7 Service Support</span>
+        <span class="quick-link-arrow">›</span>
+      </a>
+      <a href="#contact" class="quick-link">
+        <span class="quick-link-icon">&#128196;</span>
+        <span>Request a Quotation</span>
+        <span class="quick-link-arrow">›</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FEATURED PRODUCT ═════════════════════════════════════════════ -->
+<section id="products" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Flagship Product</div>
+      <h2 class="section-title">Frame-Mounted Water Treatment Plants</h2>
+      <hr class="section-rule">
+    </div>
+    <div class="featured-block">
+      <div class="featured-visual-panel">
+        <img src="./plant.jpg" alt="Nollet Frame-Mounted Containerised Water Treatment Plant — showing the open container with pumps, pipes, membranes and control panel" />
+      </div>
+      <div class="featured-content-panel">
+        <div class="flag">Ready to Deploy</div>
+        <h2>Turnkey Water Treatment, Straight Out of the Container</h2>
+        <p>Our frame-mounted plants integrate every component — pumps, membranes, dosing, automation — into a single robust frame or shipping container, fully tested before delivery. Connect power, water inlet and outlet, and you're operational.</p>
+        <ul class="feat-points">
+          <li>Pre-assembled and factory-commissioned — no on-site build required</li>
+          <li>Available in 20ft / 40ft standard containers or custom skid frames</li>
+          <li>Minimal civil works: connect utilities and run</li>
+          <li>Scalable modular design — expand capacity without full redesign</li>
+          <li>Integrated SCADA / PLC with remote access for real-time monitoring</li>
+          <li>Suitable for remote sites, industrial zones, and emergency deployment</li>
+        </ul>
+        <a href="#contact" class="btn btn-blue">Request a Quotation ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS TECHNOLOGY LISTING (Eurowater-style) ═══════════════ -->
+<section class="section section-soft" id="product-range">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Product Range</div>
+      <h2 class="section-title">Technology Categories</h2>
+      <p class="section-sub">Our containerised systems span seven treatment technologies. All packages are pre-engineered, factory-tested, and ready for connection on site.</p>
+      <hr class="section-rule">
+    </div>
+
+    <!-- Technology rows — Eurowater listing style -->
+    <div style="border-top:1px solid var(--border); margin-top:16px;">
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--border);padding:36px 0;">
+        <div style="padding-right:40px;border-right:1px solid var(--border);">
+          <div style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Biological Treatment</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">MBR — Membrane Bioreactor</div>
+          <div style="font-size:.87rem;color:var(--text-soft);line-height:1.9;">
+            <a href="products.html#mbr-8" style="color:var(--blue);font-weight:500;">MBR-8 (8 t/h)</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#mbr-4" style="color:var(--blue);font-weight:500;">MBR-4 (4 t/h)</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#mbr-2" style="color:var(--blue);font-weight:500;">MBR-2 (2 t/h)</a>
+          </div>
+          <a href="products.html#mbr" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.87rem;font-weight:600;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:1px;">See all MBR products →</a>
+        </div>
+        <div style="padding-left:40px;">
+          <div style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Biological Treatment</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">MBBR — Moving Bed Biofilm Reactor</div>
+          <div style="font-size:.87rem;color:var(--text-soft);line-height:1.9;">
+            <a href="products.html#mbbr-65" style="color:var(--blue);font-weight:500;">MBBR-6.5 (6.5 t/h)</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#mbbr-300" style="color:var(--blue);font-weight:500;">MBBR-300 (300 lbs BOD/d)</a>
+          </div>
+          <a href="products.html#mbbr" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.87rem;font-weight:600;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:1px;">See all MBBR products →</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--border);padding:36px 0;">
+        <div style="padding-right:40px;border-right:1px solid var(--border);">
+          <div style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Membrane Filtration</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">BWRO — Brackish Water Reverse Osmosis</div>
+          <div style="font-size:.87rem;color:var(--text-soft);line-height:1.9;">
+            <a href="products.html#ro-40" style="color:var(--blue);font-weight:500;">RO-40 (40 t/h)</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#ro-20" style="color:var(--blue);font-weight:500;">RO-20 (20 t/h)</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#ro-10" style="color:var(--blue);font-weight:500;">RO-10 (10 t/h)</a>
+          </div>
+          <a href="products.html#bwro" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.87rem;font-weight:600;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:1px;">See all BWRO products →</a>
+        </div>
+        <div style="padding-left:40px;">
+          <div style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Membrane Filtration</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">UF &amp; UF-RO Systems</div>
+          <div style="font-size:.87rem;color:var(--text-soft);line-height:1.9;">
+            <a href="products.html#uf-hf" style="color:var(--blue);font-weight:500;">Hollow Fiber UF</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#uf-tb" style="color:var(--blue);font-weight:500;">Tubular UF</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#ufro-20" style="color:var(--blue);font-weight:500;">UF-RO 20</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#ufro-10" style="color:var(--blue);font-weight:500;">UF-RO 10</a>
+          </div>
+          <a href="products.html#uf" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.87rem;font-weight:600;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:1px;">See all UF/UF-RO products →</a>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;padding:36px 0;">
+        <div style="padding-right:40px;border-right:1px solid var(--border);">
+          <div style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Physical &amp; Chemical Treatment</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">Solids &amp; Metal Removal</div>
+          <div style="font-size:.87rem;color:var(--text-soft);line-height:1.9;">
+            <a href="products.html#sol-reactor" style="color:var(--blue);font-weight:500;">Reactor</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#sol-clarifier" style="color:var(--blue);font-weight:500;">Clarifier</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#sol-aop" style="color:var(--blue);font-weight:500;">AOP</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#sol-mmf" style="color:var(--blue);font-weight:500;">MMF</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#sol-gac" style="color:var(--blue);font-weight:500;">GAC</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#sol-ix" style="color:var(--blue);font-weight:500;">IX</a>
+          </div>
+          <a href="products.html#solids" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.87rem;font-weight:600;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:1px;">See all Solids &amp; Metal Removal products →</a>
+        </div>
+        <div style="padding-left:40px;">
+          <div style="font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;">Advanced Oxidation</div>
+          <div style="font-size:1rem;font-weight:700;color:var(--text);margin-bottom:10px;">Electrochemical Treatment</div>
+          <div style="font-size:.87rem;color:var(--text-soft);line-height:1.9;">
+            <a href="products.html#elec-ecg" style="color:var(--blue);font-weight:500;">ECG — Electrocoagulation</a>
+            <span style="color:#ccc;margin:0 7px;">|</span>
+            <a href="products.html#elec-aop-bdd" style="color:var(--blue);font-weight:500;">AOP with BDD Electrodes</a>
+          </div>
+          <a href="products.html#elec" style="display:inline-flex;align-items:center;gap:5px;margin-top:14px;font-size:.87rem;font-weight:600;color:var(--blue);border-bottom:1px solid var(--blue);padding-bottom:1px;">See all Electrochemical products →</a>
+        </div>
+      </div>
+
+    </div><!-- /tech listing -->
+
+    <div style="margin-top:32px;padding-top:32px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+      <p style="font-size:.9rem;color:var(--text-soft);">Looking for a complete overview of all containerised packages?</p>
+      <a href="products.html" class="btn btn-blue">See all products →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═════════════════════════════════════════════════════ -->
+<section id="services" class="section" style="padding:0">
+  <div class="service-split">
+    <div class="service-panel left">
+      <div class="section-label">Service &amp; Support</div>
+      <h2 class="section-title">24/7 Online Maintenance</h2>
+      <p class="section-sub">Our engineers are available every hour of every day to diagnose, advise, and resolve issues remotely — through our secure SCADA portal or direct phone line.</p>
+      <ul class="service-list">
+        <li><span class="svc-icon">&#9989;</span> Remote connection within minutes of alert</li>
+        <li><span class="svc-icon">&#9989;</span> Parameter adjustment &amp; process optimisation</li>
+        <li><span class="svc-icon">&#9989;</span> Software updates &amp; alarm management</li>
+        <li><span class="svc-icon">&#9989;</span> Operator guidance &amp; step-by-step walkthroughs</li>
+      </ul>
+      <div class="avail-circle">
+        <div class="avail-num">24/7</div>
+        <div class="avail-sub">ALWAYS<br/>AVAILABLE</div>
+      </div>
+      <a href="#contact" class="btn btn-outline-white">Contact Support ›</a>
+    </div>
+    <div class="service-panel right">
+      <div class="section-label">On-Site Response</div>
+      <h2 class="section-title">Field Engineers When You Need Them</h2>
+      <p class="section-sub">When remote support cannot resolve the issue, our trained field engineers dispatch promptly to your location — minimising downtime and restoring full operation.</p>
+      <ul class="service-list">
+        <li><span class="svc-icon">&#128296;</span> Rapid dispatch to any location</li>
+        <li><span class="svc-icon">&#128296;</span> Mechanical &amp; electrical intervention</li>
+        <li><span class="svc-icon">&#128296;</span> Membrane replacement &amp; cleaning</li>
+        <li><span class="svc-icon">&#128296;</span> Preventive maintenance contracts available</li>
+      </ul>
+      <div style="margin: 28px 0;">
+        <div style="font-size:.8rem; color:rgba(255,255,255,.55); text-transform:uppercase; letter-spacing:.1em; margin-bottom:8px;">Typical On-Site Response</div>
+        <div style="font-size:2.4rem; font-weight:900; color:#fff; font-family:'Arial Black',sans-serif;">&lt; 48h</div>
+      </div>
+      <a href="#contact" class="btn btn-outline-white">Book a Technician ›</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS STEPS ════════════════════════════════════════════════ -->
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">Our Service Response Process</h2>
+      <hr class="section-rule">
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">01</div>
+        <h4>Issue Detected</h4>
+        <p>Alarm triggered automatically via SCADA or reported by your operators through our 24/7 hotline.</p>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="process-step">
+        <div class="step-number">02</div>
+        <h4>Remote Diagnosis</h4>
+        <p>Engineers connect within minutes via secure remote access to diagnose and assess the fault.</p>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="process-step">
+        <div class="step-number">03</div>
+        <h4>Online Resolution</h4>
+        <p>The majority of issues are resolved remotely — no downtime, no site visit required.</p>
+        <div class="step-connector">›</div>
+      </div>
+      <div class="process-step">
+        <div class="step-number">04</div>
+        <h4>On-Site if Needed</h4>
+        <p>When physical intervention is required, a field technician is dispatched to your facility promptly.</p>
+        <div class="step-connector">›</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS + WHY NOLLET ═══════════════════════════════════════════ -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Why Choose Nollet</div>
+      <h2 class="section-title">Experience. Reliability. Commitment.</h2>
+      <hr class="section-rule">
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">24<span class="stat-unit">/7</span></div>
+        <div class="stat-label">Technical support — every day of the year</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100<span class="stat-unit">%</span></div>
+        <div class="stat-label">Factory-tested before shipment</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">&lt;48<span class="stat-unit">h</span></div>
+        <div class="stat-label">On-site engineer response time</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">20<span class="stat-unit">+</span></div>
+        <div class="stat-label">Years of water treatment expertise</div>
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div>
+          <h4>Modularization</h4>
+          <p>Our systems are built on a modular architecture — each treatment stage is a self-contained unit that can be added, swapped, or scaled independently, reducing downtime during upgrades and simplifying long-term maintenance.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div>
+          <h4>Intelligence</h4>
+          <p>Every Nollet plant is equipped with smart SCADA/PLC automation that continuously monitors process data, detects anomalies early, and enables remote intervention — putting real-time intelligence in your hands from anywhere in the world.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div>
+          <h4>Customize</h4>
+          <p>No two water challenges are identical. We engineer each system to your specific source water quality, flow rate, footprint, and regulatory requirements — delivering a solution that fits your operation precisely, not a generic off-the-shelf product.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div>
+          <h4>Reliability</h4>
+          <p>Built with industrial-grade components and rigorously factory-tested before shipment, Nollet plants are engineered for continuous, uninterrupted operation — in harsh environments, remote locations, and demanding industrial applications.</p>
+        </div>
+      </div>
+      <div class="why-item" style="grid-column: 1 / -1;">
+        <div class="why-num">05</div>
+        <div>
+          <h4>Commitment</h4>
+          <p>Our relationship with clients extends far beyond the delivery date. From 24/7 remote support and rapid on-site response to preventive maintenance contracts and ongoing optimisation, we remain committed to the performance of your plant throughout its entire lifecycle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INDUSTRIES ════════════════════════════════════════════════════ -->
+<section id="industries" class="section section-soft">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Industries We Serve</div>
+      <h2 class="section-title">Water Treatment Across Every Sector</h2>
+      <hr class="section-rule">
+    </div>
+    <div class="industries-grid">
+      <div class="industry-item">
+        <div class="ind-icon">&#127981;</div>
+        <div class="ind-name">Industrial<br/>Manufacturing</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#127973;</div>
+        <div class="ind-name">Municipal<br/>Water Supply</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#9928;</div>
+        <div class="ind-name">Oil &amp;<br/>Gas</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#127859;</div>
+        <div class="ind-name">Food &amp;<br/>Beverage</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#127963;</div>
+        <div class="ind-name">Mining &amp;<br/>Construction</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#128138;</div>
+        <div class="ind-name">Pharmaceutical<br/>&amp; Chemical</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#9961;</div>
+        <div class="ind-name">Emergency<br/>Relief</div>
+      </div>
+      <div class="industry-item">
+        <div class="ind-icon">&#127806;</div>
+        <div class="ind-name">Agriculture<br/>&amp; Irrigation</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWS / HIGHLIGHTS ════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end;">
+      <div>
+        <div class="section-label">Latest News</div>
+        <h2 class="section-title">Updates from Nollet</h2>
+        <hr class="section-rule">
+      </div>
+      <a href="#contact" class="btn btn-outline-blue" style="align-self:flex-end">All News ›</a>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-card-img">&#128167;</div>
+        <div class="news-card-body">
+          <div class="news-meta">Product Launch · March 2026</div>
+          <h4>New Compact RO Series — Ideal for Remote Industrial Sites</h4>
+          <p>Our latest reverse osmosis range delivers consistent output with 30% lower energy consumption and a footprint reduced by half.</p>
+          <a href="#" class="news-link">Read more ›</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img">&#128296;</div>
+        <div class="news-card-body">
+          <div class="news-meta">Service Update · February 2026</div>
+          <h4>Expanded 24/7 Support: New Regional Engineers Onboarded</h4>
+          <p>We have strengthened our field service team to reduce on-site response times in North America and Northern Europe.</p>
+          <a href="#" class="news-link">Read more ›</a>
+        </div>
+      </div>
+      <div class="news-card">
+        <div class="news-card-img">&#127981;</div>
+        <div class="news-card-body">
+          <div class="news-meta">Case Study · January 2026</div>
+          <h4>Frame-Mounted Plant Deployed in 72 Hours for Emergency Response</h4>
+          <p>Following a source contamination event, our containerised plant was delivered, connected, and operational within three days.</p>
+          <a href="#" class="news-link">Read more ›</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ══════════════════════════════════════════════════════ -->
+<section id="contact" class="section section-soft">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Contact Nollet Water Corporation</h2>
+      <hr class="section-rule">
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="section-sub">Whether you need a quotation, technical consultation, or emergency support — our team responds promptly.</p>
+        <ul class="contact-info-list">
+          <li>
+            <span class="ci-icon">&#128205;</span>
+            <div><strong>Head Office</strong>132 Algonquin Rd<br/>Chestnut Hill, MA 02467</div>
+          </li>
+          <li>
+            <span class="ci-icon">&#128222;</span>
+            <div><strong>Phone</strong><a href="tel:+16176785708" style="color:var(--blue)">+1 617 678 5708</a></div>
+          </li>
+          <li>
+            <span class="ci-icon">&#128140;</span>
+            <div><strong>Email</strong><a href="mailto:info@nolletwater.com" style="color:var(--blue)">info@nolletwater.com</a></div>
+          </li>
+          <li>
+            <span class="ci-icon">&#128336;</span>
+            <div><strong>Office Hours</strong>Monday – Friday, 08:00 – 18:00<br/><em>Technical support line: 24/7</em></div>
+          </li>
+        </ul>
+        <div class="emergency-callout">
+          <span class="ec-icon">&#128680;</span>
+          <div>
+            <h4>24/7 Emergency Hotline</h4>
+            <p>Plant failure or critical water quality issue? Our engineers answer around the clock — day and night, weekends and holidays.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" placeholder="John" />
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" placeholder="Your Company Name" />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" placeholder="john@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option value="">Please select…</option>
+            <option>Frame-Mounted Plant – Request for Quotation</option>
+            <option>Membrane &amp; Equipment Supply</option>
+            <option>Maintenance &amp; Service Contract</option>
+            <option>Emergency Technical Support</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message *</label>
+          <textarea placeholder="Describe your water source, required flow rate, application, or any specific questions…"></textarea>
+        </div>
+        <button class="btn btn-blue form-submit" onclick="handleSubmit(event)">Send Message ›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <svg width="200" height="44" viewBox="0 0 220 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="df" cx="64%" cy="26%" r="72%" gradientUnits="objectBoundingBox">
+              <stop offset="0%"   stop-color="#80d8ff"/>
+              <stop offset="30%"  stop-color="#29b6f6"/>
+              <stop offset="70%"  stop-color="#1565c0"/>
+              <stop offset="100%" stop-color="#0a2a6e"/>
+            </radialGradient>
+          </defs>
+          <text x="0" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="white">N</text>
+          <path d="M47,4 C47,4 59,16 59,27 C59,34.5 53.4,39 47,39 C40.6,39 35,34.5 35,27 C35,16 47,4 47,4 Z" fill="url(#df)"/>
+          <ellipse cx="52.5" cy="16" rx="4" ry="6.2" fill="white" opacity="0.36" transform="rotate(-28 52.5 16)"/>
+          <text x="62" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="white">LLET</text>
+          <line x1="0" y1="42" x2="54" y2="42" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <text x="58" y="44" font-family="Arial, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.5)" letter-spacing="2.2">WATER CORPORATION</text>
+          <line x1="168" y1="42" x2="220" y2="42" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+        </svg>
+        <p class="footer-brand-desc">Designing, manufacturing, and delivering advanced water treatment systems worldwide. Trusted by industry for reliability, quality, and expert service.</p>
+      </div>
+      <div class="footer-col">
+        <h6>Products</h6>
+        <ul>
+          <li><a href="#products">Frame-Mounted Plants</a></li>
+          <li><a href="#products">Membrane Filtration</a></li>
+          <li><a href="#products">Chemical Dosing</a></li>
+          <li><a href="#products">UV Disinfection</a></li>
+          <li><a href="#products">SCADA Systems</a></li>
+          <li><a href="#products">Wastewater Systems</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Services</h6>
+        <ul>
+          <li><a href="#services">24/7 Remote Support</a></li>
+          <li><a href="#services">On-Site Maintenance</a></li>
+          <li><a href="#services">Preventive Contracts</a></li>
+          <li><a href="#services">Commissioning</a></li>
+          <li><a href="#services">Operator Training</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#why">About Nollet</a></li>
+          <li><a href="#industries">Industries Served</a></li>
+          <li><a href="#">News &amp; Updates</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Nollet Water Corporation. All rights reserved.</span>
+      <span>
+        <a href="#">Privacy Policy</a>&ensp;·&ensp;
+        <a href="#">Terms of Use</a>&ensp;·&ensp;
+        <a href="#">Sitemap</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✓ Message Sent';
+    btn.style.background = '#2e7d32';
+    setTimeout(() => { btn.textContent = 'Send Message ›'; btn.style.background = ''; }, 3000);
+  }
+  function toggleMobileMenu() {
+    const nav = document.querySelector('nav ul');
+    const open = nav.style.display === 'flex';
+    Object.assign(nav.style, {
+      display: open ? 'none' : 'flex',
+      flexDirection: 'column',
+      position: 'absolute',
+      top: '70px', left: '0', right: '0',
+      background: '#fff',
+      padding: '8px 24px 16px',
+      boxShadow: '0 8px 24px rgba(0,0,0,.1)',
+      zIndex: '999',
+      borderTop: '2px solid #0055a4'
+    });
+  }
+  // Scroll-reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(
+    '.product-card,.why-item,.industry-item,.news-card,.process-step,.stat-item'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .45s ease, transform .45s ease';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>

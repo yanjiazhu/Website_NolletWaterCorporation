@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products – Nollet Water Corporation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; background: #fff; line-height: 1.6; font-size: 15px; }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    :root {
+      --blue:       #0055a4;
+      --blue-dark:  #003f7d;
+      --blue-light: #e8f3fc;
+      --blue-mid:   #2979c8;
+      --text:       #1a1a1a;
+      --text-soft:  #5a5a5a;
+      --border:     #d8e6f0;
+      --bg-soft:    #f6f9fb;
+      --bg-rule:    #e4ecf4;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+    /* ── TOPBAR ── */
+    .topbar { background: var(--blue-dark); color: rgba(255,255,255,.7); font-size: 12px; padding: 7px 0; }
+    .topbar-inner { display: flex; justify-content: flex-end; gap: 20px; align-items: center; }
+    .topbar a { color: rgba(255,255,255,.7); } .topbar a:hover { color: #fff; }
+
+    /* ── HEADER ── */
+    header { background: #fff; border-bottom: 2px solid var(--blue); position: sticky; top: 0; z-index: 900; box-shadow: 0 1px 6px rgba(0,0,0,.07); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { position: relative; }
+    nav ul li a { display: block; padding: 0 17px; height: 68px; line-height: 68px; font-size: 13.5px; font-weight: 600; color: var(--text); border-bottom: 3px solid transparent; transition: color .15s, border-color .15s; white-space: nowrap; }
+    nav ul li a:hover, nav ul li a.active { color: var(--blue); border-bottom-color: var(--blue); }
+    .nav-cta { background: var(--blue); color: #fff !important; padding: 0 20px !important; border-bottom: none !important; }
+    .nav-cta:hover { background: var(--blue-dark) !important; }
+    .has-dd:hover .dd { display: block; }
+    .dd { display: none; position: absolute; top: 68px; left: 0; min-width: 230px; background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--blue); box-shadow: 0 8px 24px rgba(0,0,0,.1); z-index: 200; }
+    .dd li a { height: auto; line-height: 1.4; padding: 11px 18px; font-weight: 400; font-size: 13px; border-bottom: 1px solid #f0f4f8; color: var(--text); }
+    .dd li:last-child a { border-bottom: none; }
+    .dd li a:hover { background: var(--blue-light); color: var(--blue); border-bottom-color: #f0f4f8; }
+
+    /* ── PAGE HEADER (clean, no gradient) ── */
+    .page-hdr {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 30px;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #888; margin-bottom: 10px; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--blue); } .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb-sep { color: #bbb; }
+    .page-hdr h1 { font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 6px; }
+    .page-hdr-sub { font-size: .93rem; color: var(--text-soft); max-width: 600px; }
+
+    /* ── VIEWS ── */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ════════════════════════════════
+       OVERVIEW — Eurowater-style listing
+    ════════════════════════════════ */
+    .overview-intro {
+      padding: 52px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .overview-intro p {
+      font-size: 1rem;
+      color: var(--text-soft);
+      max-width: 720px;
+      line-height: 1.75;
+    }
+
+    /* Technologies section */
+    .tech-section-wrap { padding: 0 0 60px; }
+    .tech-section-heading {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      padding: 48px 0 0;
+      margin-bottom: 0;
+    }
+    .tech-section-heading-rule {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 16px 0 0;
+    }
+
+    .tech-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0;
+      align-items: start;
+    }
+    .tech-item:last-child { border-bottom: none; }
+    .tech-item-left { padding-right: 48px; }
+    .tech-item-right { position: relative; overflow: hidden; }
+
+    .tech-item h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .tech-item-desc {
+      font-size: .88rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .pipe-links {
+      font-size: .88rem;
+      color: var(--text-soft);
+      margin-bottom: 18px;
+      line-height: 1.8;
+    }
+    .pipe-links a {
+      color: var(--blue);
+      font-weight: 500;
+    }
+    .pipe-links a:hover { text-decoration: underline; }
+    .pipe-sep { color: #bbb; margin: 0 6px; }
+    .see-all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--blue);
+      border-bottom: 1px solid var(--blue);
+      padding-bottom: 1px;
+      cursor: pointer;
+    }
+    .see-all-link:hover { color: var(--blue-dark); border-bottom-color: var(--blue-dark); }
+    .see-all-link::after { content: '→'; }
+
+    .tech-item-img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      background: #d0dfe8;
+    }
+    .tech-item-img-placeholder {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: linear-gradient(135deg, #b8cfe0 0%, #9ab8cf 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: rgba(255,255,255,.6);
+    }
+
+    /* Find by Application */
+    .find-section {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0;
+    }
+    .find-section h2 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .find-section > .container > p { font-size: .88rem; color: var(--text-soft); margin-bottom: 32px; }
+    .find-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; }
+    .find-group h4 { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    .find-group-links { font-size: .87rem; line-height: 2; }
+    .find-group-links a { color: var(--blue); font-weight: 500; }
+    .find-group-links a:hover { text-decoration: underline; }
+    .find-pipe { color: #ccc; margin: 0 5px; }
+
+    /* Contact callout */
+    .contact-callout {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .contact-callout-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 40px;
+    }
+    .contact-callout h2 { font-size: 1.2rem; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .contact-callout-details { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .contact-callout-detail { font-size: .9rem; color: var(--text-soft); display: flex; align-items: center; gap: 10px; }
+    .contact-callout-detail a { color: var(--blue); }
+    .contact-callout-detail a:hover { text-decoration: underline; }
+    .cc-icon { font-size: 1rem; color: var(--blue); }
+
+    /* ════════════════════════════════
+       CATEGORY VIEW
+    ════════════════════════════════ */
+    .cat-section { padding: 48px 0 64px; }
+    .back-nav {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--blue);
+      cursor: pointer; margin-bottom: 32px;
+      border: none; background: none; padding: 0;
+    }
+    .back-nav:hover { text-decoration: underline; }
+    .back-nav::before { content: '←'; }
+    .cat-header { margin-bottom: 36px; }
+    .cat-header h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+    .cat-header p { font-size: .92rem; color: var(--text-soft); max-width: 700px; line-height: 1.7; }
+    .cat-rule { border: none; border-top: 2px solid var(--blue); width: 40px; margin: 14px 0 32px; }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .prod-card {
+      background: #fff;
+      padding: 32px 28px;
+      cursor: pointer;
+      transition: background .15s;
+      display: flex;
+      flex-direction: column;
+    }
+    .prod-card:hover { background: var(--blue-light); }
+    .prod-card:hover .pc-name { color: var(--blue); }
+    .pc-flag { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    .pc-name { font-size: 1.08rem; font-weight: 700; color: var(--text); margin-bottom: 4px; transition: color .15s; }
+    .pc-cap { font-size: .82rem; color: var(--text-soft); margin-bottom: 12px; }
+    .pc-desc { font-size: .86rem; color: var(--text-soft); line-height: 1.65; flex: 1; }
+    .pc-link { display: inline-flex; align-items: center; gap: 5px; margin-top: 18px; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+    .pc-link::after { content: '→'; }
+
+    /* ════════════════════════════════
+       PRODUCT DETAIL VIEW
+    ════════════════════════════════ */
+    .detail-section { padding: 48px 0 72px; }
+    .detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 48px; align-items: start; margin-top: 8px; }
+
+    .detail-img-wrap {
+      width: 100%;
+      aspect-ratio: 16/10;
+      background: #eaf2f8;
+      overflow: hidden;
+      margin-bottom: 32px;
+      border: 1px solid var(--border);
+    }
+    .detail-img-wrap img { width: 100%; height: 100%; object-fit: contain; }
+
+    .detail-flag { display: inline-block; background: var(--blue); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; margin-bottom: 14px; }
+    .detail-title { font-size: clamp(1.3rem, 2.5vw, 1.85rem); font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.2; }
+    .detail-cap { font-size: .92rem; color: var(--text-soft); margin-bottom: 20px; }
+    .detail-desc { font-size: .92rem; color: var(--text-soft); line-height: 1.8; margin-bottom: 28px; border-top: 1px solid var(--border); padding-top: 24px; }
+
+    .features-heading { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 14px; }
+    .detail-features { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 32px; }
+    .detail-features li { display: flex; align-items: flex-start; gap: 12px; font-size: .88rem; color: var(--text-soft); line-height: 1.55; }
+    .detail-features li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 7px; }
+
+    /* Process flow */
+    .process-wrap { background: #f0f6fb; border: 1px solid var(--border); padding: 22px 24px; margin: 28px 0; }
+    .process-label { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+    .process-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+    .proc-step { background: #fff; border: 1px solid var(--border); padding: 7px 13px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text); white-space: nowrap; }
+    .proc-arrow { color: var(--blue); font-size: .9rem; padding: 0 7px; font-weight: 700; }
+
+    /* Application tags */
+    .apps-heading { font-size: .8rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-soft); margin-bottom: 12px; }
+    .app-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 28px; }
+    .app-tag { background: var(--blue-light); border: 1px solid #c0d9ee; color: var(--blue); font-size: 12px; font-weight: 600; padding: 4px 13px; }
+
+    .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--border); margin-top: 4px; }
+
+    /* Spec sidebar */
+    .spec-card { background: #fff; border: 1px solid var(--border); border-top: 3px solid var(--blue); padding: 28px 24px; position: sticky; top: 86px; }
+    .spec-card-title { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .spec-row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid #f0f4f8; gap: 12px; }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-label { font-size: .8rem; color: var(--text-soft); flex-shrink: 0; }
+    .spec-val { font-size: .82rem; font-weight: 600; color: var(--text); text-align: right; }
+    .spec-cta { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .spec-cta .btn { width: 100%; justify-content: center; }
+
+    /* ── BUTTONS ── */
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 11px 24px; font-size: 13.5px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: all .15s; }
+    .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-blue:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+    .btn-outline { background: transparent; color: var(--blue); border-color: var(--blue); }
+    .btn-outline:hover { background: var(--blue); color: #fff; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--blue-dark); color: rgba(255,255,255,.7); }
+    .footer-main { padding: 52px 0 36px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer-brand p { font-size: .86rem; color: rgba(255,255,255,.45); line-height: 1.8; margin-top: 16px; }
+    .footer-col h6 { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(255,255,255,.9); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .footer-col ul a { font-size: .86rem; color: rgba(255,255,255,.45); }
+    .footer-col ul a:hover { color: #fff; }
+    .footer-bottom { padding: 18px 0; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,.35); flex-wrap: wrap; gap: 8px; }
+    .footer-bottom a { color: rgba(255,255,255,.4); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .tech-item { grid-template-columns: 1fr; gap: 28px; }
+      .tech-item-left { padding-right: 0; }
+      .find-groups { grid-template-columns: 1fr 1fr; }
+      .prod-grid { grid-template-columns: 1fr 1fr; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .spec-card { position: static; }
+      .contact-callout-inner { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 620px) {
+      .container { padding: 0 20px; }
+      nav ul { display: none; }
+      .find-groups { grid-template-columns: 1fr; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr; gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <a href="tel:+16176785708">+1 617 678 5708</a>
+      <span style="opacity:.3">|</span>
+      <a href="mailto:info@nolletwater.com">info@nolletwater.com</a>
+      <span style="opacity:.3">|</span>
+      <a href="index.html#contact">Request a Quote</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <a href="index.html" aria-label="Nollet Water Corporation">
+        <svg width="210" height="44" viewBox="0 0 220 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="dg1" cx="64%" cy="26%" r="72%" gradientUnits="objectBoundingBox">
+              <stop offset="0%" stop-color="#80d8ff"/>
+              <stop offset="30%" stop-color="#29b6f6"/>
+              <stop offset="70%" stop-color="#1565c0"/>
+              <stop offset="100%" stop-color="#0a2a6e"/>
+            </radialGradient>
+          </defs>
+          <text x="0" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="#1a1a1a">N</text>
+          <path d="M47,4 C47,4 59,16 59,27 C59,34.5 53.4,39 47,39 C40.6,39 35,34.5 35,27 C35,16 47,4 47,4 Z" fill="url(#dg1)"/>
+          <ellipse cx="52.5" cy="16" rx="4" ry="6.2" fill="white" opacity="0.36" transform="rotate(-28 52.5 16)"/>
+          <text x="62" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="#1a1a1a">LLET</text>
+          <line x1="0" y1="42" x2="54" y2="42" stroke="#ccc" stroke-width="1"/>
+          <text x="58" y="44" font-family="Arial, sans-serif" font-size="8.5" fill="#999" letter-spacing="2.2">WATER CORPORATION</text>
+          <line x1="168" y1="42" x2="220" y2="42" stroke="#ccc" stroke-width="1"/>
+        </svg>
+      </a>
+      <nav>
+        <ul>
+          <li class="has-dd">
+            <a href="products.html" class="active">Products ▾</a>
+            <ul class="dd">
+              <li><a href="#" onclick="showCat('mbr');return false;">MBR Systems</a></li>
+              <li><a href="#" onclick="showCat('mbbr');return false;">MBBR Systems</a></li>
+              <li><a href="#" onclick="showCat('bwro');return false;">BWRO Systems</a></li>
+              <li><a href="#" onclick="showCat('uf');return false;">UF Systems</a></li>
+              <li><a href="#" onclick="showCat('ufro');return false;">UF-RO Systems</a></li>
+              <li><a href="#" onclick="showCat('solids');return false;">Solids &amp; Metal Removal</a></li>
+              <li><a href="#" onclick="showCat('elec');return false;">Electrochemical</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#why">About</a></li>
+          <li><a href="index.html#industries">Industries</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Contact Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE HEADER (dynamic) -->
+<div class="page-hdr">
+  <div class="container">
+    <div class="breadcrumb" id="breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>Container Package Products</span>
+    </div>
+    <h1 id="pageTitle">Container Package Products</h1>
+    <p class="page-hdr-sub" id="pageSub">Containerised, factory-tested water treatment systems — engineered for performance, built for the field.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEW 1: OVERVIEW (Eurowater style)
+══════════════════════════════════════ -->
+<div id="view-overview" class="view active">
+
+  <!-- Intro text -->
+  <div class="overview-intro">
+    <div class="container">
+      <p>Our product range comprises frame-mounted containerised water treatment systems across seven technology lines. Every package is pre-engineered, factory-wired, factory-tested, and fully automated — ready to commission within 48 hours of delivery. Standard systems ensure high flexibility, operational reliability, and short lead times.</p>
+    </div>
+  </div>
+
+  <!-- Technologies listing -->
+  <div class="tech-section-wrap">
+    <div class="container">
+      <h2 class="tech-section-heading">Technologies</h2>
+      <hr class="tech-section-heading-rule">
+
+      <!-- MBR -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>MBR — Membrane Bioreactor</h3>
+          <p class="tech-item-desc">Biological wastewater treatment combined with submerged hollow-fiber ultrafiltration membranes. High-quality effluent for reuse, compact containerised footprint, fully automated PLC control.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('mbr-8');return false;">MBR-8 (8 t/h)</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('mbr-4');return false;">MBR-4 (4 t/h)</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('mbr-2');return false;">MBR-2 (2 t/h)</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('mbr')">See all MBR products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="MBR Container Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">🔬</div>
+        </div>
+      </div>
+
+      <!-- MBBR -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>MBBR — Moving Bed Biofilm Reactor</h3>
+          <p class="tech-item-desc">High-efficiency biofilm process using floating plastic carriers for robust biological treatment. Tolerant of load variations, no sludge return loop, and highly consistent organic and ammonia removal.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('mbbr-65');return false;">MBBR-6.5 (6.5 t/h)</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('mbbr-300');return false;">MBBR-300 (300 lbs BOD/d)</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('mbbr')">See all MBBR products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="MBBR Container Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">⚙️</div>
+        </div>
+      </div>
+
+      <!-- BWRO -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>BWRO — Brackish Water Reverse Osmosis</h3>
+          <p class="tech-item-desc">High-recovery RO systems for brackish water desalination, process water production, and water reuse. Spiral-wound polyamide elements with integrated pre-treatment and CIP systems.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('ro-40');return false;">RO-40 (40 t/h)</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('ro-20');return false;">RO-20 (20 t/h)</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('ro-10');return false;">RO-10 (10 t/h)</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('bwro')">See all BWRO products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="BWRO Container Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">💧</div>
+        </div>
+      </div>
+
+      <!-- UF -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>UF — Ultrafiltration</h3>
+          <p class="tech-item-desc">Pressure-driven membrane filtration for removal of suspended solids, bacteria, and colloids. Available in hollow fiber (low-turbidity waters) and tubular (high-solids, oily waters) configurations.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('uf-hf');return false;">Hollow Fiber UF</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('uf-tb');return false;">Tubular UF</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('uf')">See all UF products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="UF Container Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">🔩</div>
+        </div>
+      </div>
+
+      <!-- UF-RO -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>UF-RO — Ultrafiltration + Reverse Osmosis</h3>
+          <p class="tech-item-desc">Fully integrated two-stage systems combining UF pre-treatment with downstream RO for maximum purification from challenging source waters. Single integrated control system manages both stages.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('ufro-20');return false;">UF-RO 20 (20 t/h)</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('ufro-10');return false;">UF-RO 10 (10 t/h)</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('ufro')">See all UF-RO products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="UF-RO Container Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">🌊</div>
+        </div>
+      </div>
+
+      <!-- Solids -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>Solids &amp; Metal Removal</h3>
+          <p class="tech-item-desc">Physical and chemical treatment units for suspended solids, heavy metals, and persistent contaminants. Each unit is compact, containerised, and suitable as a standalone or combination stage.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('sol-reactor');return false;">Reactor</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('sol-clarifier');return false;">Clarifier</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('sol-aop');return false;">AOP</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('sol-mmf');return false;">MMF</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('sol-gac');return false;">GAC</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('sol-ix');return false;">IX</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('solids')">See all Solids &amp; Metal Removal products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="Solids & Metal Removal Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">🏭</div>
+        </div>
+      </div>
+
+      <!-- Electrochemical -->
+      <div class="tech-item">
+        <div class="tech-item-left">
+          <h3>Electrochemical Treatment</h3>
+          <p class="tech-item-desc">Advanced electrochemical processes for persistent pollutants, micropollutants, and high-strength industrial wastewater. Minimal chemical use, high selectivity, no secondary chemical waste streams.</p>
+          <div class="pipe-links">
+            <a href="#" onclick="showProduct('elec-ecg');return false;">ECG — Electrocoagulation</a>
+            <span class="pipe-sep">|</span>
+            <a href="#" onclick="showProduct('elec-aop-bdd');return false;">AOP with BDD Electrodes</a>
+          </div>
+          <span class="see-all-link" onclick="showCat('elec')">See all Electrochemical products</span>
+        </div>
+        <div class="tech-item-right">
+          <img src="./plant.jpg" alt="Electrochemical Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+          <div class="tech-item-img-placeholder" style="display:none">⚡</div>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </div><!-- /tech-section-wrap -->
+
+  <!-- Find by Application -->
+  <div class="find-section">
+    <div class="container">
+      <h2>Find a product by application</h2>
+      <p>Choose the industry or challenge you are addressing and see the matching product solutions.</p>
+      <div class="find-groups">
+
+        <div class="find-group">
+          <h4>Wastewater Treatment</h4>
+          <div class="find-group-links">
+            <a href="#" onclick="showCat('mbr');return false;">Municipal Wastewater</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('mbbr');return false;">Industrial Wastewater</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('elec');return false;">High-Strength Wastewater</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('solids');return false;">Effluent Polishing</a>
+          </div>
+        </div>
+
+        <div class="find-group">
+          <h4>Water Purification</h4>
+          <div class="find-group-links">
+            <a href="#" onclick="showCat('bwro');return false;">Brackish Desalination</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('uf');return false;">Turbidity Removal</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('ufro');return false;">High-Purity Process Water</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('bwro');return false;">Boiler Feed Water</a>
+          </div>
+        </div>
+
+        <div class="find-group">
+          <h4>Contaminant Removal</h4>
+          <div class="find-group-links">
+            <a href="#" onclick="showProduct('sol-reactor');return false;">Heavy Metals</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showProduct('sol-gac');return false;">PFAS &amp; Organics</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showProduct('elec-aop-bdd');return false;">Pharmaceuticals</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showProduct('sol-ix');return false;">Nitrate &amp; Arsenic</a>
+          </div>
+        </div>
+
+        <div class="find-group">
+          <h4>Industry Sectors</h4>
+          <div class="find-group-links">
+            <a href="#" onclick="showCat('mbr');return false;">Food &amp; Beverage</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('solids');return false;">Mining &amp; Metals</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('bwro');return false;">Oil &amp; Gas</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('elec');return false;">Pharmaceutical</a>
+          </div>
+        </div>
+
+        <div class="find-group">
+          <h4>Deployment Type</h4>
+          <div class="find-group-links">
+            <a href="#" onclick="showOverview();return false;">Container Solutions</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('mbr');return false;">Remote &amp; Off-Grid Sites</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('bwro');return false;">Industrial Facilities</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showCat('mbr');return false;">Municipal Utilities</a>
+          </div>
+        </div>
+
+        <div class="find-group">
+          <h4>Special Applications</h4>
+          <div class="find-group-links">
+            <a href="#" onclick="showProduct('elec-aop-bdd');return false;">PFAS Destruction</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showProduct('elec-ecg');return false;">Oily Water Treatment</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showProduct('uf-tb');return false;">Leachate Treatment</a>
+            <span class="find-pipe">|</span>
+            <a href="#" onclick="showProduct('sol-aop');return false;">Micropollutant Removal</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact callout -->
+  <div class="contact-callout">
+    <div class="container">
+      <div class="contact-callout-inner">
+        <div>
+          <h2>How can we help?</h2>
+          <p style="font-size:.9rem;color:var(--text-soft);max-width:520px;margin-top:6px;">Our team of water treatment specialists is ready to help you select the right containerised system for your application, flow rate, and water quality requirements.</p>
+          <div class="contact-callout-details">
+            <div class="contact-callout-detail">
+              <span class="cc-icon">📞</span>
+              <a href="tel:+16176785708">+1 617 678 5708</a>
+            </div>
+            <div class="contact-callout-detail">
+              <span class="cc-icon">✉</span>
+              <a href="mailto:info@nolletwater.com">info@nolletwater.com</a>
+            </div>
+            <div class="contact-callout-detail">
+              <span class="cc-icon">📍</span>
+              <span>132 Algonquin Rd, Chestnut Hill, MA 02467</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <a href="index.html#contact" class="btn btn-blue">Contact our engineers →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /view-overview -->
+
+<!-- ══════════════════════════════════════
+     VIEW 2: CATEGORY PAGE
+══════════════════════════════════════ -->
+<div id="view-cat" class="view">
+  <div class="cat-section">
+    <div class="container">
+      <button class="back-nav" onclick="showOverview()">Back to all products</button>
+      <div class="cat-header">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;" id="catLabel"></div>
+        <h2 id="catTitle"></h2>
+        <p id="catDesc"></p>
+      </div>
+      <hr class="cat-rule">
+      <div class="prod-grid" id="prodGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     VIEW 3: PRODUCT DETAIL
+══════════════════════════════════════ -->
+<div id="view-detail" class="view">
+  <div class="detail-section">
+    <div class="container">
+      <button class="back-nav" id="detailBackBtn" onclick="backToCat()">Back to category</button>
+      <div class="detail-layout">
+        <!-- Left column -->
+        <div>
+          <div class="detail-img-wrap">
+            <img src="./plant.jpg" alt="Water Treatment Plant" id="detailImgEl"/>
+          </div>
+          <div class="detail-flag" id="detailFlag"></div>
+          <h1 class="detail-title" id="detailTitle"></h1>
+          <div class="detail-cap" id="detailCap"></div>
+          <p class="detail-desc" id="detailDesc"></p>
+
+          <div class="features-heading">Key Features</div>
+          <ul class="detail-features" id="detailFeatures"></ul>
+
+          <div id="detailProcess"></div>
+
+          <div class="apps-heading" id="appsHeadingEl" style="display:none">Industries &amp; Applications</div>
+          <div class="app-tags" id="detailApps"></div>
+
+          <div class="detail-actions">
+            <a href="index.html#contact" class="btn btn-blue">Request a Quotation</a>
+            <a href="index.html#contact" class="btn btn-outline">Talk to an Engineer</a>
+          </div>
+        </div>
+
+        <!-- Right column: spec sidebar -->
+        <div>
+          <div class="spec-card">
+            <div class="spec-card-title">Technical Specifications</div>
+            <div id="detailSpecs"></div>
+            <div class="spec-cta">
+              <a href="index.html#contact" class="btn btn-blue">Get a Quote</a>
+              <a href="index.html#contact" class="btn btn-outline">Download Datasheet</a>
+            </div>
+          </div>
+        </div>
+      </div><!-- /detail-layout -->
+    </div>
+  </div>
+</div><!-- /view-detail -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <svg width="200" height="42" viewBox="0 0 220 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="fg2" cx="64%" cy="26%" r="72%" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#80d8ff"/><stop offset="30%" stop-color="#29b6f6"/><stop offset="70%" stop-color="#1565c0"/><stop offset="100%" stop-color="#0a2a6e"/></radialGradient></defs>
+          <text x="0" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="white">N</text>
+          <path d="M47,4 C47,4 59,16 59,27 C59,34.5 53.4,39 47,39 C40.6,39 35,34.5 35,27 C35,16 47,4 47,4 Z" fill="url(#fg2)"/>
+          <ellipse cx="52.5" cy="16" rx="4" ry="6.2" fill="white" opacity="0.36" transform="rotate(-28 52.5 16)"/>
+          <text x="62" y="36" font-family="Arial Black, Impact, sans-serif" font-size="34" font-weight="900" fill="white">LLET</text>
+          <line x1="0" y1="42" x2="54" y2="42" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <text x="58" y="44" font-family="Arial, sans-serif" font-size="8.5" fill="rgba(255,255,255,0.45)" letter-spacing="2.2">WATER CORPORATION</text>
+          <line x1="168" y1="42" x2="220" y2="42" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+        </svg>
+        <p>132 Algonquin Rd, Chestnut Hill, MA 02467<br/>+1 617 678 5708 · info@nolletwater.com</p>
+      </div>
+      <div class="footer-col">
+        <h6>Products</h6>
+        <ul>
+          <li><a href="#" onclick="showCat('mbr');return false;">MBR Systems</a></li>
+          <li><a href="#" onclick="showCat('mbbr');return false;">MBBR Systems</a></li>
+          <li><a href="#" onclick="showCat('bwro');return false;">BWRO Systems</a></li>
+          <li><a href="#" onclick="showCat('uf');return false;">UF Systems</a></li>
+          <li><a href="#" onclick="showCat('ufro');return false;">UF-RO Systems</a></li>
+          <li><a href="#" onclick="showCat('solids');return false;">Solids &amp; Metal Removal</a></li>
+          <li><a href="#" onclick="showCat('elec');return false;">Electrochemical</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#services">Services &amp; Support</a></li>
+          <li><a href="index.html#why">About Nollet</a></li>
+          <li><a href="index.html#contact">Contact Us</a></li>
+          <li><a href="index.html#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Nollet Water Corporation. All rights reserved.</span>
+      <span><a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════════════ */
+const CATEGORIES = {
+  mbr: {
+    label: 'MBR — Membrane Bioreactor',
+    title: 'MBR Container Packages',
+    desc: 'Containerised Membrane Bioreactor systems combining activated sludge biological treatment with submerged ultrafiltration membranes. High-quality effluent suitable for reuse, compact footprint, and fully automated operation.',
+    products: ['mbr-8', 'mbr-4', 'mbr-2']
+  },
+  mbbr: {
+    label: 'MBBR — Moving Bed Biofilm Reactor',
+    title: 'MBBR Container Packages',
+    desc: 'Moving Bed Biofilm Reactor systems using high-surface-area plastic carriers to support biomass growth. Robust biological treatment with resistance to load variations and ease of operation.',
+    products: ['mbbr-65', 'mbbr-300']
+  },
+  bwro: {
+    label: 'BWRO — Brackish Water Reverse Osmosis',
+    title: 'BWRO Container Packages',
+    desc: 'Brackish Water Reverse Osmosis containerised systems for desalination, total dissolved solids reduction, and high-purity process water production. High recovery rates with energy-efficient design.',
+    products: ['ro-40', 'ro-20', 'ro-10']
+  },
+  uf: {
+    label: 'UF — Ultrafiltration',
+    title: 'UF Container Packages',
+    desc: 'Pressure-driven ultrafiltration systems for removal of suspended solids, colloids, bacteria, and viruses. Available in hollow fiber and tubular membrane configurations.',
+    products: ['uf-hf', 'uf-tb']
+  },
+  ufro: {
+    label: 'UF-RO — Ultrafiltration + Reverse Osmosis',
+    title: 'UF-RO Container Packages',
+    desc: 'Fully integrated two-stage systems with UF as pre-treatment protecting the downstream RO membranes, delivering consistently high-purity water from challenging source waters.',
+    products: ['ufro-20', 'ufro-10']
+  },
+  solids: {
+    label: 'Solids & Metal Removal',
+    title: 'Solids & Metal Removal Packages',
+    desc: 'A comprehensive range of physical and chemical treatment units for suspended solids, heavy metals, turbidity, and priority pollutants — each in a compact, containerised package.',
+    products: ['sol-reactor', 'sol-clarifier', 'sol-aop', 'sol-mmf', 'sol-gac', 'sol-ix']
+  },
+  elec: {
+    label: 'Electrochemical Treatment',
+    title: 'Electrochemical Treatment Packages',
+    desc: 'Advanced electrochemical systems for destruction of persistent organic pollutants, micropollutants, and difficult-to-treat industrial wastewater streams. Minimal chemical use, high selectivity.',
+    products: ['elec-ecg', 'elec-aop-bdd']
+  }
+};
+
+const PRODUCTS = {
+  'mbr-8': {
+    cat: 'mbr', flag: 'MBR Container Package',
+    name: 'MBR-8', capacity: '8 t/h  (192 m³/d)',
+    shortDesc: 'High-capacity containerised Membrane Bioreactor for municipal and industrial wastewater.',
+    desc: 'The MBR-8 is our largest containerised Membrane Bioreactor package, delivering 8 tonnes per hour of treated effluent meeting stringent discharge and reuse standards. The system integrates a fine-screen pre-treatment stage, an aeration basin with submerged hollow-fiber UF membranes, a sludge return system, and a fully automated PLC control panel with SCADA connectivity — all within a single 40-ft container frame.',
+    features: [
+      'Submerged hollow-fiber UF membranes — 0.04 µm nominal pore size',
+      'Integrated aeration system with fine-bubble diffusers',
+      'Effluent quality: BOD < 5 mg/L, TSS < 1 mg/L, turbidity < 0.5 NTU',
+      'Automatic membrane relaxation, backwash and chemical-enhanced backwash (CEB)',
+      'PLC automation with remote SCADA access and alarm management',
+      '40-ft container frame — pre-wired, pre-piped, factory-tested'
+    ],
+    process: ['Fine Screen', 'Equalization', 'MBR Basin', 'UF Membranes', 'Disinfection', 'Treated Effluent'],
+    apps: ['Municipal Wastewater', 'Food & Beverage', 'Textile', 'Industrial Reuse', 'Hotel & Resort'],
+    specs: [
+      ['Nominal Flow Rate', '8 t/h (192 m³/d)'],
+      ['Membrane Type', 'Submerged Hollow Fiber UF'],
+      ['Pore Size', '0.04 µm'],
+      ['BOD Removal', '>98%'],
+      ['TSS Effluent', '<1 mg/L'],
+      ['Container Size', '40-ft ISO'],
+      ['Power Supply', '480V / 3-phase'],
+      ['Control System', 'PLC + SCADA']
+    ]
+  },
+  'mbr-4': {
+    cat: 'mbr', flag: 'MBR Container Package',
+    name: 'MBR-4', capacity: '4 t/h  (96 m³/d)',
+    shortDesc: 'Mid-range containerised MBR for industrial and municipal applications.',
+    desc: 'The MBR-4 delivers 4 tonnes per hour of high-quality biologically treated and membrane-filtered water. Engineered for industrial parks, food processing sites, and mid-size municipal installations where space is limited and effluent quality requirements are strict. Housed in a 20-ft container, fully self-contained and ready to operate upon utility connection.',
+    features: [
+      'Submerged hollow-fiber UF membranes, 0.04 µm pore size',
+      'Compact 20-ft containerised format',
+      'Biological treatment via extended aeration MBR process',
+      'Effluent TSS < 1 mg/L, BOD < 5 mg/L',
+      'Integrated blower system, chemical dosing, and sludge management',
+      'Full PLC control with 7" HMI touchscreen and remote SCADA'
+    ],
+    process: ['Pre-Screen', 'Anoxic Zone', 'Aerobic MBR', 'UF Filtration', 'UV Disinfection', 'Effluent'],
+    apps: ['Food Processing', 'Industrial Parks', 'Hospitality', 'Municipal Wastewater'],
+    specs: [
+      ['Nominal Flow Rate', '4 t/h (96 m³/d)'],
+      ['Membrane Type', 'Submerged Hollow Fiber'],
+      ['BOD Effluent', '<5 mg/L'],
+      ['TSS Effluent', '<1 mg/L'],
+      ['Container Size', '20-ft ISO'],
+      ['Power Supply', '480V / 3-phase'],
+      ['Control', 'PLC + HMI + SCADA']
+    ]
+  },
+  'mbr-2': {
+    cat: 'mbr', flag: 'MBR Container Package',
+    name: 'MBR-2', capacity: '2 t/h  (48 m³/d)',
+    shortDesc: 'Compact containerised MBR for small communities, remote sites, and pilot applications.',
+    desc: 'The MBR-2 is our most compact Membrane Bioreactor package, offering 2 tonnes per hour of biologically treated, membrane-filtered effluent. Ideal for remote industrial camps, small communities, resorts, or pilot/demo projects. The compact 20-ft containerised design requires minimal civil works and can be operational within 48 hours of delivery.',
+    features: [
+      'All-in-one 20-ft container design — minimal site preparation required',
+      'Submerged PVDF hollow-fiber ultrafiltration membranes',
+      'Designed for remote or off-grid deployment with generator compatibility',
+      'Effluent suitable for irrigation, industrial reuse or surface discharge',
+      'Low operator attention: fully automated with alarm dial-out',
+      'Easy membrane inspection and replacement without plant shutdown'
+    ],
+    process: ['Screening', 'MBR Chamber', 'UF Permeate', 'Disinfection', 'Effluent'],
+    apps: ['Remote Camps', 'Small Communities', 'Islands & Resorts', 'Pilot Projects'],
+    specs: [
+      ['Nominal Flow Rate', '2 t/h (48 m³/d)'],
+      ['Membrane Type', 'Submerged PVDF HF UF'],
+      ['BOD Effluent', '<5 mg/L'],
+      ['Container Size', '20-ft ISO'],
+      ['Power', '240V or 480V'],
+      ['Control', 'PLC + Remote Alarm']
+    ]
+  },
+  'mbbr-65': {
+    cat: 'mbbr', flag: 'MBBR Container Package',
+    name: 'MBBR-6.5', capacity: '6.5 t/h  (156 m³/d)',
+    shortDesc: 'High-flow Moving Bed Biofilm Reactor for robust biological wastewater treatment.',
+    desc: 'The MBBR-6.5 containerised package provides 6.5 tonnes per hour of biological wastewater treatment using high-surface-area polyethylene biofilm carriers. The MBBR process is highly tolerant of load variations, requires no sludge return system, and delivers consistent nitrification and organic removal performance.',
+    features: [
+      'High-density polyethylene (HDPE) biofilm carriers — 500 m²/m³ effective surface area',
+      'No sludge return loop — simplified operation',
+      'Handles load variations without performance loss',
+      'Designed for BOD, COD, and ammonia removal',
+      'Integrated clarification stage for TSS polishing',
+      'Remote monitoring and automated dosing control'
+    ],
+    process: ['Screening', 'MBBR Reactor', 'Aeration', 'Secondary Clarifier', 'Disinfection', 'Effluent'],
+    apps: ['Municipal Wastewater', 'Food & Beverage', 'Dairy', 'Pulp & Paper', 'Industrial Upgrade'],
+    specs: [
+      ['Nominal Flow Rate', '6.5 t/h (156 m³/d)'],
+      ['Process', 'Moving Bed Biofilm'],
+      ['Carrier Fill Ratio', '50–67%'],
+      ['BOD Removal', '>90%'],
+      ['NH₄-N Removal', '>90%'],
+      ['Container Size', '40-ft ISO'],
+      ['Power', '480V / 3-phase']
+    ]
+  },
+  'mbbr-300': {
+    cat: 'mbbr', flag: 'MBBR Container Package',
+    name: 'MBBR-300', capacity: '300 lbs/d BOD removal',
+    shortDesc: 'Compact MBBR sized by BOD loading for concentrated industrial waste streams.',
+    desc: 'The MBBR-300 is designed and rated by organic loading capacity (300 lbs of BOD per day), making it ideal for high-strength industrial wastewater streams such as food processing, rendering, or pharmaceutical waste where volumetric flow is modest but organic strength is high.',
+    features: [
+      'Rated at 300 lbs BOD/day — suited for high-strength waste streams',
+      'HDPE biofilm carriers with 500 m²/m³ surface area',
+      'Robust to hydraulic and organic shock loads',
+      'Compact 20-ft container design',
+      'Suitable for food, pharmaceutical, and chemical industrial waste',
+      'Option for nutrient removal (N & P) configuration'
+    ],
+    process: ['Equalization', 'MBBR Reactor', 'Post-Clarifier', 'Polishing', 'Effluent'],
+    apps: ['Food Processing', 'Rendering', 'Pharmaceutical', 'Chemical Industry', 'Breweries'],
+    specs: [
+      ['BOD Loading Capacity', '300 lbs/d'],
+      ['Process', 'Moving Bed Biofilm'],
+      ['BOD Removal', '>90%'],
+      ['Container', '20-ft ISO'],
+      ['Power', '480V / 3-phase'],
+      ['HRT', 'Configurable']
+    ]
+  },
+  'ro-40': {
+    cat: 'bwro', flag: 'BWRO Container Package',
+    name: 'RO-40', capacity: '40 t/h  (960 m³/d)',
+    shortDesc: 'Large-capacity brackish water reverse osmosis system for industrial and municipal desalination.',
+    desc: 'The RO-40 is our flagship brackish water reverse osmosis containerised package, delivering 40 tonnes per hour of low-TDS permeate from brackish source waters up to 5,000 mg/L TDS. Features multi-stage spiral-wound polyamide RO elements, high-pressure pumps with VFDs, and an energy recovery device option.',
+    features: [
+      'Spiral-wound polyamide RO elements — high rejection, low energy',
+      'Variable frequency drive (VFD) pump control for energy efficiency',
+      'Energy recovery device (ERD) option for further cost savings',
+      'Integrated pre-treatment: cartridge filtration + antiscalant dosing',
+      'Permeate quality: TDS < 100 mg/L (from 3,000 mg/L feed)',
+      'CIP system built-in for membrane cleaning',
+      'Water recovery: 75–85% depending on feed quality'
+    ],
+    process: ['Feed Pump', 'Cartridge Filter', 'Antiscalant', 'HP Pump', 'RO Membranes', 'Permeate / Reject'],
+    apps: ['Brackish Water', 'Industrial Process Water', 'Boiler Feed', 'Mining', 'Municipal Supply'],
+    specs: [
+      ['Permeate Flow', '40 t/h (960 m³/d)'],
+      ['Feed TDS', 'Up to 5,000 mg/L'],
+      ['Permeate TDS', '<100 mg/L'],
+      ['Recovery', '75–85%'],
+      ['Membrane Type', 'Polyamide Spiral Wound'],
+      ['Container', '40-ft ISO'],
+      ['Power', '480V / 3-phase']
+    ]
+  },
+  'ro-20': {
+    cat: 'bwro', flag: 'BWRO Container Package',
+    name: 'RO-20', capacity: '20 t/h  (480 m³/d)',
+    shortDesc: 'Mid-range BWRO package for desalination, industrial process water and reuse.',
+    desc: 'The RO-20 delivers 20 tonnes per hour of purified low-TDS water from brackish sources. Integrated multi-pass or single-pass RO configuration, with compact 40-ft containerised design and full automation. Suitable for a wide range of brackish water sources and industrial water purification applications.',
+    features: [
+      'High-rejection spiral-wound polyamide RO membranes',
+      'Integrated pre-filtration and antiscalant chemical dosing',
+      'Automatic flushing on shutdown to prevent scaling',
+      'CIP connection points for on-site membrane cleaning',
+      'PLC control with remote monitoring and SCADA integration',
+      'Permeate blending option to control finished water hardness'
+    ],
+    process: ['Pre-Filter', 'Antiscalant Dose', 'HP Pump', 'RO Vessel', 'Permeate', 'Reject'],
+    apps: ['Process Water', 'Boiler Feed', 'Food & Beverage', 'Cooling Tower Makeup', 'Reuse'],
+    specs: [
+      ['Permeate Flow', '20 t/h (480 m³/d)'],
+      ['Feed TDS', 'Up to 5,000 mg/L'],
+      ['TDS Rejection', '>97%'],
+      ['Recovery', '75–80%'],
+      ['Container', '40-ft ISO'],
+      ['Power', '480V / 3-phase']
+    ]
+  },
+  'ro-10': {
+    cat: 'bwro', flag: 'BWRO Container Package',
+    name: 'RO-10', capacity: '10 t/h  (240 m³/d)',
+    shortDesc: 'Compact BWRO system for smaller industrial and remote site water purification.',
+    desc: 'The RO-10 is a compact containerised reverse osmosis system delivering 10 tonnes per hour of purified permeate. Ideally suited to smaller industrial facilities, remote camps, hotels, and light municipal applications requiring consistent, high-purity water from brackish or impaired sources.',
+    features: [
+      'All-in-one 20-ft container — pre-piped and pre-wired',
+      'High-efficiency VFD-controlled pump system',
+      'Auto-flush and auto-shutdown protection',
+      'Suitable for feed TDS up to 5,000 mg/L',
+      'Low-pressure drop cartridge filter housing included',
+      'Compact PLC with 7" HMI and remote dial-out alarm'
+    ],
+    process: ['Feed', 'Cartridge Filter', 'HP Pump', 'RO Elements', 'Permeate Storage', 'Distribution'],
+    apps: ['Remote Sites', 'Hotels', 'Food Processing', 'Light Industrial', 'Agricultural'],
+    specs: [
+      ['Permeate Flow', '10 t/h (240 m³/d)'],
+      ['Feed TDS', 'Up to 5,000 mg/L'],
+      ['TDS Rejection', '>97%'],
+      ['Recovery', '70–80%'],
+      ['Container', '20-ft ISO'],
+      ['Power', '480V / 3-phase']
+    ]
+  },
+  'uf-hf': {
+    cat: 'uf', flag: 'UF Container Package',
+    name: 'Hollow Fiber UF', capacity: 'Configurable flow rate',
+    shortDesc: 'High-flux hollow fiber ultrafiltration for surface water, pre-treatment, and tertiary polishing.',
+    desc: 'Our Hollow Fiber UF containerised package uses PVDF hollow-fiber membranes delivering consistent turbidity < 0.1 NTU and complete bacteria/virus removal regardless of feed water variability. Ideal as stand-alone filtration or as pre-treatment for downstream RO systems.',
+    features: [
+      'PVDF hollow-fiber membranes — 0.04 µm nominal pore size',
+      'Inside-out or outside-in flow configuration available',
+      'Achieves <0.1 NTU and 6-log bacteria removal',
+      'Air-assisted backwash and CEB (chemically enhanced backwash)',
+      'Handles highly variable feed turbidity without pre-coagulation',
+      'Integrated PLC control with automated backwash sequencing'
+    ],
+    process: ['Feed', 'Coagulant Dose (opt.)', 'HF UF Modules', 'Backwash Recovery', 'Filtered Permeate'],
+    apps: ['Surface Water Treatment', 'RO Pre-treatment', 'Tertiary Polishing', 'Potable Water', 'Reuse'],
+    specs: [
+      ['Membrane', 'PVDF Hollow Fiber'],
+      ['Pore Size', '0.04 µm'],
+      ['Turbidity Effluent', '<0.1 NTU'],
+      ['Bacteria Removal', '6-log'],
+      ['Backwash', 'Air-water CEB'],
+      ['Container', '20-ft or 40-ft ISO']
+    ]
+  },
+  'uf-tb': {
+    cat: 'uf', flag: 'UF Container Package',
+    name: 'Tubular UF', capacity: 'Configurable flow rate',
+    shortDesc: 'Robust tubular ultrafiltration for high-turbidity, high-solids, and fouling-prone feed waters.',
+    desc: 'Our Tubular UF containerised package is designed for challenging feed waters with high suspended solids, oils, or fouling potential. The large inner diameter of tubular membranes allows high-velocity cross-flow operation, resisting blockage and enabling effective cleaning. Particularly well-suited to industrial process streams and leachate treatment.',
+    features: [
+      'Large-diameter PVDF or ceramic tubular membranes',
+      'Cross-flow operation — highly resistant to fouling and blockage',
+      'Handles feed with high TSS, oils, and fibrous content',
+      'Easy to clean in-place (CIP) without membrane removal',
+      'High permeate flux at consistent quality',
+      'Suitable for leachate, industrial effluent, oily water treatment'
+    ],
+    process: ['Feed Pump', 'Feed Tank', 'Cross-flow Tubular UF', 'Permeate', 'Concentrate Recycle'],
+    apps: ['Leachate Treatment', 'Oily Water', 'Industrial Effluent', 'Secondary Polishing', 'Landfill'],
+    specs: [
+      ['Membrane', 'PVDF / Ceramic Tubular'],
+      ['Flow Mode', 'Cross-flow'],
+      ['Pore Size', '0.04–0.1 µm'],
+      ['Solids Tolerance', 'High TSS/Oil'],
+      ['Cleaning', 'CIP in-place'],
+      ['Container', '20-ft or 40-ft ISO']
+    ]
+  },
+  'ufro-20': {
+    cat: 'ufro', flag: 'UF-RO Container Package',
+    name: 'UF-RO 20', capacity: '20 t/h RO permeate',
+    shortDesc: 'Integrated UF pre-treatment + RO for high-purity water from challenging source waters.',
+    desc: 'The UF-RO 20 is a fully integrated two-stage containerised system where hollow-fiber UF provides consistent, high-quality pre-treatment for the downstream polyamide RO stage. By removing all suspended solids, bacteria, and colloids before the RO, the UF stage dramatically extends RO membrane life and maintains stable permeate quality.',
+    features: [
+      'Stage 1: PVDF hollow-fiber UF — removes TSS, bacteria, SDI reduction',
+      'Stage 2: Multi-element polyamide RO — >97% TDS rejection',
+      'Fully integrated controls — single HMI manages both stages',
+      'Automated UF backwash and RO flush cycles',
+      'CIP connections for both UF and RO stages',
+      'SDI of UF permeate consistently < 3 — protects RO membranes'
+    ],
+    process: ['Feed', 'UF Stage', 'UF Permeate', 'Antiscalant', 'RO Stage', 'Final Permeate'],
+    apps: ['High-Purity Process Water', 'Surface Water', 'Secondary Effluent Reuse', 'Boiler Feed', 'Electronics'],
+    specs: [
+      ['RO Permeate Flow', '20 t/h (480 m³/d)'],
+      ['UF Pore Size', '0.04 µm'],
+      ['RO TDS Rejection', '>97%'],
+      ['Feed SDI after UF', '<3'],
+      ['Recovery (combined)', '70–78%'],
+      ['Container', '40-ft ISO'],
+      ['Power', '480V / 3-phase']
+    ]
+  },
+  'ufro-10': {
+    cat: 'ufro', flag: 'UF-RO Container Package',
+    name: 'UF-RO 10', capacity: '10 t/h RO permeate',
+    shortDesc: 'Compact integrated UF+RO system for industrial and remote site pure water production.',
+    desc: 'The UF-RO 10 combines hollow-fiber UF with polyamide RO in a compact 40-ft containerised package producing 10 tonnes per hour of high-purity permeate. Designed for sites where feed water quality is variable or poor, this integrated system ensures consistent performance and protects the RO investment.',
+    features: [
+      'Integrated two-stage UF + RO in single container',
+      'HF UF pre-treatment for reliable SDI < 3 to RO feed',
+      'Polyamide spiral-wound RO membranes — high rejection, low energy',
+      'Common PLC control system for both stages',
+      'Auto-flush and CIP capability on both membrane stages',
+      'Compact footprint — complete system in 40-ft frame'
+    ],
+    process: ['Feed', 'UF Modules', 'Intermediate Tank', 'HP Pump', 'RO Membranes', 'Permeate'],
+    apps: ['Industrial Process', 'Remote Industrial', 'Pharmaceutical Grade', 'Food & Beverage', 'Reuse'],
+    specs: [
+      ['RO Permeate Flow', '10 t/h (240 m³/d)'],
+      ['UF Pore Size', '0.04 µm'],
+      ['RO TDS Rejection', '>97%'],
+      ['Recovery', '70–78%'],
+      ['Container', '40-ft ISO'],
+      ['Power', '480V / 3-phase']
+    ]
+  },
+  'sol-reactor': {
+    cat: 'solids', flag: 'Solids & Metal Removal',
+    name: 'Reactor', capacity: 'Configurable',
+    shortDesc: 'Chemical precipitation and coagulation reactor for metals and suspended solids removal.',
+    desc: 'The containerised Reactor package provides controlled chemical precipitation and coagulation for the removal of heavy metals, phosphorus, and suspended solids from industrial wastewater. pH adjustment, coagulant and flocculant dosing are fully automated within the container.',
+    features: [
+      'pH adjustment with acid/alkali dosing systems',
+      'Coagulant and flocculant dosing with mixing',
+      'Designed for heavy metals precipitation (Zn, Cu, Ni, Cr, Fe, Mn)',
+      'Automated dose control based on pH and ORP sensors',
+      'Stainless steel or HDPE reaction vessels as applicable',
+      'Readily combined with clarifier or MMF downstream'
+    ],
+    process: ['Feed', 'pH Correction', 'Coagulant Dose', 'Flocculant Dose', 'Reaction Chamber', 'To Clarifier'],
+    apps: ['Metal Finishing', 'Mining', 'PCB Manufacturing', 'Galvanizing', 'Surface Treatment'],
+    specs: [
+      ['Process', 'Chemical Precipitation'],
+      ['Metals Treated', 'Zn, Cu, Ni, Cr, Fe, Mn'],
+      ['pH Range', '4–12 (feed)'],
+      ['Target pH', '8.5–9.5 (typical)'],
+      ['Container', '20-ft ISO'],
+      ['Dosing', 'Auto PLC-controlled']
+    ]
+  },
+  'sol-clarifier': {
+    cat: 'solids', flag: 'Solids & Metal Removal',
+    name: 'Clarifier', capacity: 'Configurable',
+    shortDesc: 'Lamella plate clarifier for high-rate solids separation and sludge thickening.',
+    desc: 'Our containerised Lamella Plate Clarifier provides high-rate gravity sedimentation in a compact footprint. Inclined plate packs dramatically increase effective settling area, allowing high overflow rates and reliable TSS removal. Includes integrated sludge thickening zone, scum removal, and effluent launder.',
+    features: [
+      'Inclined lamella plate pack for high settling efficiency',
+      'Effective TSS removal to < 10 mg/L (post-flocculation)',
+      'Integrated sludge thickening zone with draw-off valve',
+      'Low hydraulic footprint compared to conventional settlers',
+      'Polymer dosing connection points',
+      'Inlet distribution and outlet launder designed for even flow'
+    ],
+    process: ['Flocculated Feed', 'Lamella Plates', 'Clarified Effluent', 'Sludge Blanket', 'Sludge Draw-Off'],
+    apps: ['Mining', 'Metal Finishing', 'Municipal Pre-treatment', 'Aggregate & Quarry', 'Paper Mills'],
+    specs: [
+      ['Process', 'Lamella Plate Clarification'],
+      ['TSS Effluent', '<10 mg/L (post-coag)'],
+      ['Plate Material', 'PP or PVC'],
+      ['Sludge Thickening', 'Integrated'],
+      ['Container', '20-ft or 40-ft ISO']
+    ]
+  },
+  'sol-aop': {
+    cat: 'solids', flag: 'Solids & Metal Removal',
+    name: 'AOP', capacity: 'Configurable',
+    shortDesc: 'Advanced Oxidation Process for degradation of refractory organics and micropollutants.',
+    desc: 'The AOP containerised package uses UV photolysis, hydrogen peroxide (H₂O₂), and/or ozone to generate hydroxyl radicals (•OH) for destruction of persistent organic pollutants — pharmaceuticals, pesticides, endocrine disruptors, colour, and odour-causing compounds resistant to conventional treatment.',
+    features: [
+      'UV/H₂O₂ or O₃/H₂O₂ configuration available',
+      'Targets micropollutants, pharmaceuticals, pesticides, PFAS precursors',
+      'Colour removal and deodourisation capability',
+      'Automated H₂O₂ dosing with UV transmittance sensor feedback',
+      'Quench dosing system for residual H₂O₂ removal if required',
+      'Validated for EPA and EU regulatory compliance'
+    ],
+    process: ['Feed', 'UV Reactor', 'H₂O₂ / O₃ Dose', 'Contact Chamber', 'Quench', 'Treated Effluent'],
+    apps: ['Micropollutants', 'Pharmaceutical Waste', 'Groundwater Remediation', 'Colour Removal', 'Potable Upgrade'],
+    specs: [
+      ['Process', 'UV/H₂O₂ or O₃/H₂O₂ AOP'],
+      ['Target Compounds', 'Refractory organics, MPs'],
+      ['UV Wavelength', '254 nm'],
+      ['Log Reduction', 'Up to 4-log reduction'],
+      ['Container', '20-ft ISO'],
+      ['Control', 'Automated dose feedback']
+    ]
+  },
+  'sol-mmf': {
+    cat: 'solids', flag: 'Solids & Metal Removal',
+    name: 'MMF — Multi-Media Filter', capacity: 'Configurable',
+    shortDesc: 'Gravity or pressure multi-media filtration for TSS, turbidity and iron removal.',
+    desc: 'The Multi-Media Filter containerised package uses stratified layers of anthracite, silica sand, and garnet to achieve effective removal of suspended solids, turbidity, iron, and manganese. Automated backwash sequencing ensures low maintenance and stable long-term performance.',
+    features: [
+      'Layered media: anthracite / sand / garnet for graded filtration',
+      'Removes TSS, turbidity, iron, manganese, and floc particles',
+      'Automatic timed or pressure-differential backwash',
+      'ASME pressure vessels — rated for continuous industrial service',
+      'Suitable as primary filtration or polishing after precipitation',
+      'Backwash water recycle option to minimise waste'
+    ],
+    process: ['Coagulated Feed', 'MMF Vessels', 'Filtered Effluent', 'Backwash Drain'],
+    apps: ['Iron & Manganese Removal', 'Pre-treatment for RO/UF', 'Surface Water', 'Well Water', 'Industrial'],
+    specs: [
+      ['Media Layers', 'Anthracite / Sand / Garnet'],
+      ['TSS Effluent', '<5 mg/L'],
+      ['Turbidity Effluent', '<0.5 NTU'],
+      ['Iron Removal', '>95%'],
+      ['Backwash', 'Auto-timed / ΔP'],
+      ['Container', '20-ft or 40-ft ISO']
+    ]
+  },
+  'sol-gac': {
+    cat: 'solids', flag: 'Solids & Metal Removal',
+    name: 'GAC — Granular Activated Carbon', capacity: 'Configurable',
+    shortDesc: 'Granular activated carbon adsorption for organics, taste, odour, chlorine and micropollutants.',
+    desc: 'The GAC containerised package uses coal-based or coconut-shell granular activated carbon for adsorption of dissolved organic compounds, chlorine and chloramines, taste and odour compounds, PFAS, and a broad spectrum of micropollutants.',
+    features: [
+      'Coal-based or coconut-shell GAC — high BET surface area',
+      'Effective for PFAS, chlorine, THMs, pesticides, taste & odour',
+      'Pressure vessel design for high-flow applications',
+      'Carbon change-out via top manway — easy media replacement',
+      'Parallel vessel configuration available for continuous operation during changeout',
+      'Effluent TOC monitoring option'
+    ],
+    process: ['Pre-filtered Feed', 'GAC Contactors', 'Adsorbed Effluent', 'Carbon Spent Monitor'],
+    apps: ['PFAS Removal', 'Taste & Odour', 'Potable Water Polish', 'Chlorine Removal', 'Micropollutants'],
+    specs: [
+      ['Media', 'Coal / Coconut Shell GAC'],
+      ['EBCT', '10–20 minutes typical'],
+      ['Chlorine Removal', '>99%'],
+      ['TOC Reduction', 'Application-specific'],
+      ['Vessel Rating', 'ASME rated'],
+      ['Container', '20-ft or 40-ft ISO']
+    ]
+  },
+  'sol-ix': {
+    cat: 'solids', flag: 'Solids & Metal Removal',
+    name: 'IX — Ion Exchange', capacity: 'Configurable',
+    shortDesc: 'Ion exchange systems for softening, nitrate, heavy metals, and specific ion removal.',
+    desc: 'The containerised Ion Exchange package provides selective removal of dissolved ions — including hardness, nitrate, heavy metals, arsenic, fluoride, radionuclides, and ammonia. Strong acid cation (SAC), strong base anion (SBA), or mixed bed configurations available.',
+    features: [
+      'Cationic, anionic, or mixed-bed resin configurations',
+      'Targets: hardness, nitrate, arsenic, fluoride, heavy metals, ammonia, radionuclides',
+      'Automated brine regeneration or single-use resin options',
+      'Fiberglass-reinforced plastic (FRP) vessels for chemical resistance',
+      'Brine/regenerant storage and dosing included',
+      'Effluent quality monitoring with conductivity and ion sensors'
+    ],
+    process: ['Feed', 'IX Vessel (Cation)', 'IX Vessel (Anion)', 'Polished Effluent', 'Regeneration Cycle'],
+    apps: ['Water Softening', 'Nitrate Removal', 'Heavy Metal Polish', 'Arsenic & Fluoride', 'Boiler Feedwater'],
+    specs: [
+      ['Resin Options', 'SAC / SBA / Mixed Bed'],
+      ['Targets', 'Hardness, NO₃, Metals, As, F'],
+      ['Vessel Material', 'FRP / SS'],
+      ['Regeneration', 'NaCl / NaOH / HCl'],
+      ['Control', 'Volume or time-based'],
+      ['Container', '20-ft ISO']
+    ]
+  },
+  'elec-ecg': {
+    cat: 'elec', flag: 'Electrochemical Treatment',
+    name: 'ECG — Electrocoagulation', capacity: 'Configurable',
+    shortDesc: 'Electrocoagulation for emulsified oils, heavy metals, and colloidal contaminant removal.',
+    desc: 'The ECG containerised package uses sacrificial iron or aluminium electrodes to generate metal hydroxide coagulants in situ via electrolysis — without external coagulant chemical dosing. Highly effective at destabilising emulsified oils, removing heavy metals, colloidal silica, and reducing turbidity and colour from industrial wastewater.',
+    features: [
+      'In-situ generation of coagulant — no external chemical required',
+      'Iron or aluminium electrode configurations available',
+      'Effective for emulsified oils, heavy metals, colloidal silica, dyes',
+      'Compact flow-through reactor design',
+      'Reduced chemical handling and sludge volume vs. chemical coagulation',
+      'Automated current density and flow control'
+    ],
+    process: ['Feed Pump', 'EC Reactor', 'Electrode Stack', 'Flotation/Settling', 'Clarified Effluent', 'Sludge'],
+    apps: ['Oily Water', 'Metal Finishing', 'Produced Water', 'Food Waste', 'Textile Dyes', 'Laundry Waste'],
+    specs: [
+      ['Process', 'Electrocoagulation'],
+      ['Electrode Material', 'Iron or Aluminium'],
+      ['Oil Removal', '>99%'],
+      ['Heavy Metals', '>95% (Cr, Zn, Cu)'],
+      ['Chemical Use', 'None (electrolytic)'],
+      ['Container', '20-ft ISO'],
+      ['Power', '480V / 3-phase DC rectifier']
+    ]
+  },
+  'elec-aop-bdd': {
+    cat: 'elec', flag: 'Electrochemical Treatment',
+    name: 'AOP w/ BDD Electrodes', capacity: 'Configurable',
+    shortDesc: 'Boron-doped diamond electrochemical AOP for destruction of PFAS, pharmaceuticals, and recalcitrant pollutants.',
+    desc: 'Our AOP with Boron-Doped Diamond (BDD) electrodes represents the most advanced electrochemical oxidation technology available. BDD anodes generate hydroxyl radicals and persulfate, enabling complete mineralisation of the most recalcitrant organic compounds — including PFAS, pharmaceutical micropollutants, and industrial chemicals that resist conventional biological or UV-based AOP treatment. No chemical addition required.',
+    features: [
+      'Boron-doped diamond (BDD) anode — highest oxidation potential available',
+      'Destroys PFAS, pharmaceuticals, endocrine disruptors, and industrial chemicals',
+      'No chemical addition required — only electrical energy',
+      'Generates hydroxyl radicals directly at electrode surface',
+      'Complete mineralisation of target compounds to CO₂ and water',
+      'Compact containerised design — scalable electrode stack'
+    ],
+    process: ['Feed', 'BDD Electrode Stack', 'Hydroxyl Radical Generation', 'Reaction Zone', 'Mineralised Effluent'],
+    apps: ['PFAS Destruction', 'Pharmaceutical Waste', 'Military Sites', 'Landfill Leachate', 'Groundwater'],
+    specs: [
+      ['Process', 'Electrochemical AOP (BDD)'],
+      ['Electrode', 'Boron-Doped Diamond'],
+      ['Targets', 'PFAS, PhACs, Industrial Organics'],
+      ['PFAS Removal', '>99% (application-specific)'],
+      ['Chemical Addition', 'None required'],
+      ['Container', '20-ft ISO'],
+      ['Power', 'DC Rectifier, 480V / 3-phase']
+    ]
+  }
+};
+
+/* ═══════════════════════════════════════════
+   ROUTING & RENDER
+═══════════════════════════════════════════ */
+let currentCat = null;
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updatePageHdr(title, sub, breadcrumbHTML) {
+  document.getElementById('pageTitle').textContent = title;
+  document.getElementById('pageSub').textContent = sub;
+  document.getElementById('breadcrumb').innerHTML = breadcrumbHTML;
+}
+
+function showOverview() {
+  currentCat = null;
+  updatePageHdr(
+    'Container Package Products',
+    'Containerised, factory-tested water treatment systems — engineered for performance, built for the field.',
+    `<a href="index.html">Home</a><span class="breadcrumb-sep">›</span><span>Container Packages</span>`
+  );
+  showView('view-overview');
+  history.pushState({}, '', '#');
+}
+
+function showCat(catId) {
+  currentCat = catId;
+  const cat = CATEGORIES[catId];
+
+  updatePageHdr(
+    cat.title,
+    cat.desc,
+    `<a href="index.html">Home</a><span class="breadcrumb-sep">›</span>
+     <a href="#" onclick="showOverview();return false;">Products</a>
+     <span class="breadcrumb-sep">›</span><span>${cat.label}</span>`
+  );
+
+  document.getElementById('catLabel').textContent = cat.label;
+  document.getElementById('catTitle').textContent = cat.title;
+  document.getElementById('catDesc').textContent = cat.desc;
+
+  const grid = document.getElementById('prodGrid');
+  grid.innerHTML = '';
+  cat.products.forEach(pid => {
+    const p = PRODUCTS[pid];
+    const card = document.createElement('div');
+    card.className = 'prod-card';
+    card.onclick = () => showProduct(pid);
+    card.innerHTML = `
+      <div class="pc-flag">${p.flag}</div>
+      <div class="pc-name">${p.name}</div>
+      <div class="pc-cap">${p.capacity}</div>
+      <p class="pc-desc">${p.shortDesc}</p>
+      <div class="pc-link">View details</div>`;
+    grid.appendChild(card);
+  });
+
+  showView('view-cat');
+  history.pushState({}, '', `#${catId}`);
+}
+
+function showProduct(pid) {
+  const p = PRODUCTS[pid];
+  const cat = CATEGORIES[p.cat];
+
+  updatePageHdr(
+    p.name,
+    p.shortDesc,
+    `<a href="index.html">Home</a><span class="breadcrumb-sep">›</span>
+     <a href="#" onclick="showOverview();return false;">Products</a>
+     <span class="breadcrumb-sep">›</span>
+     <a href="#" onclick="showCat('${p.cat}');return false;">${cat.label}</a>
+     <span class="breadcrumb-sep">›</span><span>${p.name}</span>`
+  );
+
+  document.getElementById('detailBackBtn').textContent = '← Back to ' + cat.label;
+  document.getElementById('detailFlag').textContent = p.flag;
+  document.getElementById('detailTitle').textContent = p.name;
+  document.getElementById('detailCap').textContent = 'Capacity: ' + p.capacity;
+  document.getElementById('detailDesc').textContent = p.desc;
+
+  document.getElementById('detailFeatures').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+
+  const procEl = document.getElementById('detailProcess');
+  if (p.process && p.process.length) {
+    procEl.innerHTML = `<div class="process-wrap">
+      <div class="process-label">Process Flow</div>
+      <div class="process-flow">` +
+      p.process.map((s, i) =>
+        `<div class="proc-step">${s}</div>` +
+        (i < p.process.length - 1 ? `<span class="proc-arrow">›</span>` : '')
+      ).join('') +
+      `</div></div>`;
+  } else { procEl.innerHTML = ''; }
+
+  const appsEl = document.getElementById('detailApps');
+  const appsHead = document.getElementById('appsHeadingEl');
+  if (p.apps && p.apps.length) {
+    appsHead.style.display = 'block';
+    appsEl.innerHTML = p.apps.map(a => `<span class="app-tag">${a}</span>`).join('');
+  } else {
+    appsHead.style.display = 'none';
+    appsEl.innerHTML = '';
+  }
+
+  document.getElementById('detailSpecs').innerHTML = (p.specs || []).map(([l, v]) =>
+    `<div class="spec-row"><span class="spec-label">${l}</span><span class="spec-val">${v}</span></div>`
+  ).join('');
+
+  currentCat = p.cat;
+  showView('view-detail');
+  history.pushState({}, '', `#${pid}`);
+}
+
+function backToCat() {
+  if (currentCat) showCat(currentCat);
+  else showOverview();
+}
+
+/* Hash routing on load */
+window.addEventListener('load', () => {
+  const hash = location.hash.replace('#', '');
+  if (!hash) { showOverview(); return; }
+  if (CATEGORIES[hash]) { showCat(hash); return; }
+  if (PRODUCTS[hash]) { currentCat = PRODUCTS[hash].cat; showProduct(hash); return; }
+  showOverview();
+});
+
+window.addEventListener('popstate', () => {
+  const hash = location.hash.replace('#', '');
+  if (!hash) showOverview();
+  else if (CATEGORIES[hash]) showCat(hash);
+  else if (PRODUCTS[hash]) { currentCat = PRODUCTS[hash].cat; showProduct(hash); }
+  else showOverview();
+});
+</script>
+</body>
+</html>
