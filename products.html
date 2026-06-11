@@ -427,8 +427,8 @@
           </div>
           <span class="see-all-link" onclick="showCat('mbr')">See all MBR products</span>
         </div>
-        <div class="tech-item-right">
-          <img src="./plant.jpg" alt="MBR Container Package" class="tech-item-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
+        <div class="tech-item-right" style="background:#0d1520;">
+          <img src="./mbr-8.jpg" alt="MBR-8 Containerised Water Treatment Plant" class="tech-item-img" style="object-fit:contain;background:#0d1520;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"/>
           <div class="tech-item-img-placeholder" style="display:none">🔬</div>
         </div>
       </div>
@@ -1404,6 +1404,20 @@ function showProduct(pid) {
      <a href="#" onclick="showCat('${p.cat}');return false;">${cat.label}</a>
      <span class="breadcrumb-sep">›</span><span>${p.name}</span>`
   );
+
+  // Assign product-specific image if available
+  const imgMap = { 'mbr-8': './mbr-8.jpg' };
+  const imgEl = document.getElementById('detailImgEl');
+  const imgWrap = imgEl.parentElement;
+  if (imgMap[pid]) {
+    imgEl.src = imgMap[pid];
+    imgWrap.style.background = '#0d1520';
+    imgEl.style.objectFit = 'contain';
+  } else {
+    imgEl.src = './plant.jpg';
+    imgWrap.style.background = '#eaf2f8';
+    imgEl.style.objectFit = 'contain';
+  }
 
   document.getElementById('detailBackBtn').textContent = '← Back to ' + cat.label;
   document.getElementById('detailFlag').textContent = p.flag;
